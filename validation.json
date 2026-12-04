@@ -1,58 +1,91 @@
 {
-  "synthetic_geometry_tests": "passed: signed horizontal and vertical stereo, inverse pose transform",
+  "synthetic_geometry_tests": "passed: signed horizontal and vertical stereo, inverse pose transform, COLMAP/OpenCV camera model equivalence",
   "runs": [
     {
       "run": "Cormoran/clahe",
-      "observations_checked": 33654,
-      "observation_rmse_px": 1.1419480859262081,
+      "observations_checked": 73896,
+      "observation_rmse_px": 0.5285544681694415,
       "negative_depth_observations": 0,
       "unregistered": [],
       "status": "passed"
     },
     {
       "run": "Cormoran/raw",
-      "observations_checked": 35589,
-      "observation_rmse_px": 1.101674741091636,
+      "observations_checked": 70626,
+      "observation_rmse_px": 0.5325360342758555,
       "negative_depth_observations": 0,
       "unregistered": [],
-      "status": "passed"
+      "status": "passed",
+      "dense_points": 233376,
+      "dense_sparse_agreement": {
+        "sparse_observations": 70392,
+        "covered_percent": 91.9,
+        "median_abs_relative_depth_error": 0.002432480241543236,
+        "within_1pct": 92.41,
+        "within_2pct": 97.78,
+        "beyond_10pct": 1.22,
+        "in_front_beyond_5pct": 0.02,
+        "downscale": 4
+      }
     },
     {
       "run": "Isro/clahe",
-      "observations_checked": 32371,
-      "observation_rmse_px": 1.1611646175218007,
+      "observations_checked": 42953,
+      "observation_rmse_px": 0.6220789187254532,
       "negative_depth_observations": 0,
       "unregistered": [],
       "status": "passed"
     },
     {
       "run": "Isro/raw",
-      "observations_checked": 26987,
-      "observation_rmse_px": 1.1201849321442654,
+      "observations_checked": 39052,
+      "observation_rmse_px": 0.5997364390664351,
       "negative_depth_observations": 0,
       "unregistered": [],
-      "status": "passed"
+      "status": "passed",
+      "dense_points": 187384,
+      "dense_sparse_agreement": {
+        "sparse_observations": 38481,
+        "covered_percent": 88.27,
+        "median_abs_relative_depth_error": 0.006202188967596071,
+        "within_1pct": 67.44,
+        "within_2pct": 88.24,
+        "beyond_10pct": 1.33,
+        "in_front_beyond_5pct": 1.22,
+        "downscale": 4
+      }
     },
     {
       "run": "Kwaj/clahe",
-      "observations_checked": 72302,
-      "observation_rmse_px": 0.9035775606286597,
+      "observations_checked": 127601,
+      "observation_rmse_px": 0.4921077756233963,
       "negative_depth_observations": 0,
       "unregistered": [],
       "status": "passed"
     },
     {
       "run": "Kwaj/raw",
-      "observations_checked": 74108,
-      "observation_rmse_px": 0.8880692794631639,
+      "observations_checked": 134568,
+      "observation_rmse_px": 0.4884148332073933,
       "negative_depth_observations": 0,
       "unregistered": [],
-      "status": "passed"
+      "status": "passed",
+      "dense_points": 341644,
+      "dense_sparse_agreement": {
+        "sparse_observations": 134244,
+        "covered_percent": 94.84,
+        "median_abs_relative_depth_error": 0.001955687372959947,
+        "within_1pct": 92.54,
+        "within_2pct": 97.67,
+        "beyond_10pct": 0.34,
+        "in_front_beyond_5pct": 0.16,
+        "downscale": 4
+      }
     },
     {
       "run": "Tokai/clahe",
-      "observations_checked": 31448,
-      "observation_rmse_px": 1.1013368255463245,
+      "observations_checked": 60284,
+      "observation_rmse_px": 0.5081051449988668,
       "negative_depth_observations": 0,
       "unregistered": [
         "WAPA_SA2_Tokai_230219-2026.jpg"
@@ -61,13 +94,24 @@
     },
     {
       "run": "Tokai/raw",
-      "observations_checked": 30129,
-      "observation_rmse_px": 1.112213317717302,
+      "observations_checked": 56811,
+      "observation_rmse_px": 0.5350627817827022,
       "negative_depth_observations": 0,
       "unregistered": [
         "WAPA_SA2_Tokai_230219-2026.jpg"
       ],
-      "status": "passed"
+      "status": "passed",
+      "dense_points": 399925,
+      "dense_sparse_agreement": {
+        "sparse_observations": 56520,
+        "covered_percent": 86.64,
+        "median_abs_relative_depth_error": 0.0019857214078875364,
+        "within_1pct": 95.68,
+        "within_2pct": 98.8,
+        "beyond_10pct": 0.65,
+        "in_front_beyond_5pct": 0.01,
+        "downscale": 4
+      }
     }
   ]
 }

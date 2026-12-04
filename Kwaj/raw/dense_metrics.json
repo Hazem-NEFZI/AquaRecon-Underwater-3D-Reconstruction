@@ -1,78 +1,922 @@
 {
-  "points": 177191,
+  "method": "multi-view fused SGBM depth maps",
+  "points": 341644,
+  "fused_samples_before_voxel_merge": 2326600,
+  "voxel_size": 0.0315546660403202,
+  "median_observations_per_point": 21.0,
+  "views": 20,
+  "views_with_depth": 20,
   "pairs": [
     {
-      "pair": 0,
+      "status": "ok",
+      "disparity_range": [
+        31,
+        302
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2097,
+        881
+      ],
+      "zoom": 0.993,
+      "valid_a": 337105,
+      "valid_b": 350785,
       "images": [
         "KWAJ_CORSAIR_230427-500.jpg",
-        "KWAJ_CORSAIR_230427-501.jpg"
+        "KWAJ_CORSAIR_230427-502.jpg"
       ],
-      "points": 164,
-      "status": "ok"
+      "shared_points": 2895,
+      "median_angle_deg": 4.93
     },
     {
-      "pair": 2,
+      "status": "ok",
+      "disparity_range": [
+        49,
+        416
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2048,
+        742
+      ],
+      "zoom": 1.0,
+      "valid_a": 275054,
+      "valid_b": 310069,
+      "images": [
+        "KWAJ_CORSAIR_230427-500.jpg",
+        "KWAJ_CORSAIR_230427-503.jpg"
+      ],
+      "shared_points": 2544,
+      "median_angle_deg": 6.17
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        55,
+        422
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2028,
+        911
+      ],
+      "zoom": 0.803,
+      "valid_a": 231378,
+      "valid_b": 364143,
+      "images": [
+        "KWAJ_CORSAIR_230427-500.jpg",
+        "KWAJ_CORSAIR_230427-504.jpg"
+      ],
+      "shared_points": 2060,
+      "median_angle_deg": 7.89
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        17,
+        160
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1870,
+        955
+      ],
+      "zoom": 1.0,
+      "valid_a": 479443,
+      "valid_b": 506979,
+      "images": [
+        "KWAJ_CORSAIR_230427-501.jpg",
+        "KWAJ_CORSAIR_230427-502.jpg"
+      ],
+      "shared_points": 4812,
+      "median_angle_deg": 2.82
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        34,
+        257
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1884,
+        980
+      ],
+      "zoom": 0.926,
+      "valid_a": 415253,
+      "valid_b": 476023,
+      "images": [
+        "KWAJ_CORSAIR_230427-501.jpg",
+        "KWAJ_CORSAIR_230427-503.jpg"
+      ],
+      "shared_points": 4519,
+      "median_angle_deg": 4.84
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        52,
+        307
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2270,
+        814
+      ],
+      "zoom": 0.75,
+      "valid_a": 250812,
+      "valid_b": 386448,
+      "images": [
+        "KWAJ_CORSAIR_230427-501.jpg",
+        "KWAJ_CORSAIR_230427-504.jpg"
+      ],
+      "shared_points": 2729,
+      "median_angle_deg": 6.93
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        14,
+        109
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1801,
+        1026
+      ],
+      "zoom": 0.701,
+      "valid_a": 639455,
+      "valid_b": 676114,
       "images": [
         "KWAJ_CORSAIR_230427-502.jpg",
         "KWAJ_CORSAIR_230427-503.jpg"
       ],
-      "points": 23139,
-      "status": "ok"
+      "shared_points": 5079,
+      "median_angle_deg": 2.44
     },
     {
-      "pair": 5,
+      "status": "ok",
+      "disparity_range": [
+        38,
+        197
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2686,
+        688
+      ],
+      "zoom": 0.628,
+      "valid_a": 228260,
+      "valid_b": 307430,
+      "images": [
+        "KWAJ_CORSAIR_230427-502.jpg",
+        "KWAJ_CORSAIR_230427-504.jpg"
+      ],
+      "shared_points": 2470,
+      "median_angle_deg": 5.38
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        72,
+        343
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1943,
+        951
+      ],
+      "zoom": 0.87,
+      "valid_a": 181583,
+      "valid_b": 305328,
+      "images": [
+        "KWAJ_CORSAIR_230427-504.jpg",
+        "KWAJ_CORSAIR_230427-507.jpg"
+      ],
+      "shared_points": 2399,
+      "median_angle_deg": 6.52
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        90,
+        473
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1734,
+        1065
+      ],
+      "zoom": 0.942,
+      "valid_a": 200108,
+      "valid_b": 336884,
+      "images": [
+        "KWAJ_CORSAIR_230427-504.jpg",
+        "KWAJ_CORSAIR_230427-508.jpg"
+      ],
+      "shared_points": 2541,
+      "median_angle_deg": 9.17
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        46,
+        317
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1474,
+        1009
+      ],
+      "zoom": 1.0,
+      "valid_a": 288457,
+      "valid_b": 329971,
       "images": [
         "KWAJ_CORSAIR_230427-505.jpg",
-        "KWAJ_CORSAIR_230427-506.jpg"
+        "KWAJ_CORSAIR_230427-507.jpg"
       ],
-      "points": 25162,
-      "status": "ok"
+      "shared_points": 2660,
+      "median_angle_deg": 5.81
     },
     {
-      "pair": 7,
+      "status": "ok",
+      "disparity_range": [
+        63,
+        446
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1544,
+        779
+      ],
+      "zoom": 1.0,
+      "valid_a": 226442,
+      "valid_b": 264095,
+      "images": [
+        "KWAJ_CORSAIR_230427-505.jpg",
+        "KWAJ_CORSAIR_230427-508.jpg"
+      ],
+      "shared_points": 2113,
+      "median_angle_deg": 9.18
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        98,
+        481
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1587,
+        672
+      ],
+      "zoom": 1.0,
+      "valid_a": 183289,
+      "valid_b": 242500,
+      "images": [
+        "KWAJ_CORSAIR_230427-505.jpg",
+        "KWAJ_CORSAIR_230427-509.jpg"
+      ],
+      "shared_points": 1559,
+      "median_angle_deg": 13.94
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        21,
+        196
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1466,
+        971
+      ],
+      "zoom": 1.0,
+      "valid_a": 350960,
+      "valid_b": 347155,
+      "images": [
+        "KWAJ_CORSAIR_230427-506.jpg",
+        "KWAJ_CORSAIR_230427-507.jpg"
+      ],
+      "shared_points": 2910,
+      "median_angle_deg": 3.91
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        41,
+        360
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1590,
+        877
+      ],
+      "zoom": 1.0,
+      "valid_a": 280753,
+      "valid_b": 287725,
+      "images": [
+        "KWAJ_CORSAIR_230427-506.jpg",
+        "KWAJ_CORSAIR_230427-508.jpg"
+      ],
+      "shared_points": 2354,
+      "median_angle_deg": 7.63
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        75,
+        458
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1681,
+        758
+      ],
+      "zoom": 1.0,
+      "valid_a": 205562,
+      "valid_b": 246230,
+      "images": [
+        "KWAJ_CORSAIR_230427-506.jpg",
+        "KWAJ_CORSAIR_230427-509.jpg"
+      ],
+      "shared_points": 1754,
+      "median_angle_deg": 12.42
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        20,
+        179
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1468,
+        989
+      ],
+      "zoom": 1.0,
+      "valid_a": 457114,
+      "valid_b": 457148,
       "images": [
         "KWAJ_CORSAIR_230427-507.jpg",
         "KWAJ_CORSAIR_230427-508.jpg"
       ],
-      "points": 34131,
-      "status": "ok"
+      "shared_points": 3795,
+      "median_angle_deg": 3.97
     },
     {
-      "pair": 10,
+      "status": "ok",
+      "disparity_range": [
+        48,
+        351
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1539,
+        859
+      ],
+      "zoom": 1.0,
+      "valid_a": 363957,
+      "valid_b": 403016,
+      "images": [
+        "KWAJ_CORSAIR_230427-507.jpg",
+        "KWAJ_CORSAIR_230427-509.jpg"
+      ],
+      "shared_points": 2993,
+      "median_angle_deg": 8.68
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        26,
+        201
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1450,
+        1024
+      ],
+      "zoom": 1.0,
+      "valid_a": 550893,
+      "valid_b": 582061,
+      "images": [
+        "KWAJ_CORSAIR_230427-508.jpg",
+        "KWAJ_CORSAIR_230427-509.jpg"
+      ],
+      "shared_points": 4372,
+      "median_angle_deg": 5.05
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        64,
+        367
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1482,
+        796
+      ],
+      "zoom": 1.0,
+      "valid_a": 311170,
+      "valid_b": 352125,
+      "images": [
+        "KWAJ_CORSAIR_230427-508.jpg",
+        "KWAJ_CORSAIR_230427-510.jpg"
+      ],
+      "shared_points": 2754,
+      "median_angle_deg": 11.37
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        134,
+        517
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1815,
+        947
+      ],
+      "zoom": 1.0,
+      "valid_a": 301000,
+      "valid_b": 431939,
+      "images": [
+        "KWAJ_CORSAIR_230427-508.jpg",
+        "KWAJ_CORSAIR_230427-512.jpg"
+      ],
+      "shared_points": 2648,
+      "median_angle_deg": 19.12
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        36,
+        227
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1452,
+        982
+      ],
+      "zoom": 1.0,
+      "valid_a": 521210,
+      "valid_b": 532823,
+      "images": [
+        "KWAJ_CORSAIR_230427-509.jpg",
+        "KWAJ_CORSAIR_230427-510.jpg"
+      ],
+      "shared_points": 5004,
+      "median_angle_deg": 6.86
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        63,
+        334
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1484,
+        799
+      ],
+      "zoom": 1.0,
+      "valid_a": 456760,
+      "valid_b": 494960,
+      "images": [
+        "KWAJ_CORSAIR_230427-509.jpg",
+        "KWAJ_CORSAIR_230427-511.jpg"
+      ],
+      "shared_points": 4494,
+      "median_angle_deg": 10.98
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        108,
+        411
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1728,
+        817
+      ],
+      "zoom": 1.0,
+      "valid_a": 439124,
+      "valid_b": 550302,
+      "images": [
+        "KWAJ_CORSAIR_230427-509.jpg",
+        "KWAJ_CORSAIR_230427-512.jpg"
+      ],
+      "shared_points": 4038,
+      "median_angle_deg": 15.85
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        28,
+        139
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1342,
+        860
+      ],
+      "zoom": 1.0,
+      "valid_a": 710235,
+      "valid_b": 738476,
       "images": [
         "KWAJ_CORSAIR_230427-510.jpg",
         "KWAJ_CORSAIR_230427-511.jpg"
       ],
-      "points": 49992,
-      "status": "ok"
+      "shared_points": 6741,
+      "median_angle_deg": 4.25
     },
     {
-      "pair": 12,
+      "status": "ok",
+      "disparity_range": [
+        83,
+        290
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1955,
+        926
+      ],
+      "zoom": 1.0,
+      "valid_a": 369079,
+      "valid_b": 452181,
+      "images": [
+        "KWAJ_CORSAIR_230427-510.jpg",
+        "KWAJ_CORSAIR_230427-512.jpg"
+      ],
+      "shared_points": 5012,
+      "median_angle_deg": 9.17
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        31,
+        158
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2329,
+        793
+      ],
+      "zoom": 0.585,
+      "valid_a": 423860,
+      "valid_b": 483787,
+      "images": [
+        "KWAJ_CORSAIR_230427-511.jpg",
+        "KWAJ_CORSAIR_230427-512.jpg"
+      ],
+      "shared_points": 5308,
+      "median_angle_deg": 5.82
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        180,
+        531
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1364,
+        877
+      ],
+      "zoom": 1.0,
+      "valid_a": 359387,
+      "valid_b": 485674,
       "images": [
         "KWAJ_CORSAIR_230427-512.jpg",
-        "KWAJ_CORSAIR_230427-513.jpg"
+        "KWAJ_CORSAIR_230427-518.jpg"
       ],
-      "points": 0,
-      "status": "ok"
+      "shared_points": 4752,
+      "median_angle_deg": 21.95
     },
     {
-      "pair": 15,
+      "status": "ok",
+      "disparity_range": [
+        190,
+        573
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1400,
+        633
+      ],
+      "zoom": 1.0,
+      "valid_a": 282768,
+      "valid_b": 373754,
+      "images": [
+        "KWAJ_CORSAIR_230427-512.jpg",
+        "KWAJ_CORSAIR_230427-519.jpg"
+      ],
+      "shared_points": 3799,
+      "median_angle_deg": 25.33
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        66,
+        257
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1705,
+        1083
+      ],
+      "zoom": 0.867,
+      "valid_a": 254356,
+      "valid_b": 343967,
+      "images": [
+        "KWAJ_CORSAIR_230427-513.jpg",
+        "KWAJ_CORSAIR_230427-515.jpg"
+      ],
+      "shared_points": 3089,
+      "median_angle_deg": 6.6
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        95,
+        334
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1378,
+        991
+      ],
+      "zoom": 1.0,
+      "valid_a": 309524,
+      "valid_b": 385083,
+      "images": [
+        "KWAJ_CORSAIR_230427-513.jpg",
+        "KWAJ_CORSAIR_230427-516.jpg"
+      ],
+      "shared_points": 3717,
+      "median_angle_deg": 10.43
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        110,
+        397
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1367,
+        819
+      ],
+      "zoom": 1.0,
+      "valid_a": 297762,
+      "valid_b": 348227,
+      "images": [
+        "KWAJ_CORSAIR_230427-513.jpg",
+        "KWAJ_CORSAIR_230427-517.jpg"
+      ],
+      "shared_points": 3459,
+      "median_angle_deg": 13.91
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        33,
+        144
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1476,
+        1053
+      ],
+      "zoom": 1.0,
+      "valid_a": 368310,
+      "valid_b": 394535,
+      "images": [
+        "KWAJ_CORSAIR_230427-514.jpg",
+        "KWAJ_CORSAIR_230427-515.jpg"
+      ],
+      "shared_points": 3561,
+      "median_angle_deg": 3.62
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        57,
+        248
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1460,
+        952
+      ],
+      "zoom": 1.0,
+      "valid_a": 330479,
+      "valid_b": 328858,
+      "images": [
+        "KWAJ_CORSAIR_230427-514.jpg",
+        "KWAJ_CORSAIR_230427-516.jpg"
+      ],
+      "shared_points": 3149,
+      "median_angle_deg": 7.84
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        76,
+        347
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1524,
+        880
+      ],
+      "zoom": 1.0,
+      "valid_a": 305368,
+      "valid_b": 302199,
+      "images": [
+        "KWAJ_CORSAIR_230427-514.jpg",
+        "KWAJ_CORSAIR_230427-517.jpg"
+      ],
+      "shared_points": 2795,
+      "median_angle_deg": 11.56
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        26,
+        153
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1486,
+        1090
+      ],
+      "zoom": 1.0,
+      "valid_a": 424816,
+      "valid_b": 395681,
       "images": [
         "KWAJ_CORSAIR_230427-515.jpg",
         "KWAJ_CORSAIR_230427-516.jpg"
       ],
-      "points": 22767,
-      "status": "ok"
+      "shared_points": 4138,
+      "median_angle_deg": 4.39
     },
     {
-      "pair": 18,
+      "status": "ok",
+      "disparity_range": [
+        48,
+        271
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1623,
+        1010
+      ],
+      "zoom": 1.0,
+      "valid_a": 384364,
+      "valid_b": 354651,
+      "images": [
+        "KWAJ_CORSAIR_230427-515.jpg",
+        "KWAJ_CORSAIR_230427-517.jpg"
+      ],
+      "shared_points": 3747,
+      "median_angle_deg": 8.03
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        21,
+        132
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1583,
+        1167
+      ],
+      "zoom": 0.964,
+      "valid_a": 537686,
+      "valid_b": 513263,
+      "images": [
+        "KWAJ_CORSAIR_230427-516.jpg",
+        "KWAJ_CORSAIR_230427-517.jpg"
+      ],
+      "shared_points": 5918,
+      "median_angle_deg": 3.69
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        49,
+        256
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1812,
+        1020
+      ],
+      "zoom": 0.972,
+      "valid_a": 411513,
+      "valid_b": 392316,
+      "images": [
+        "KWAJ_CORSAIR_230427-516.jpg",
+        "KWAJ_CORSAIR_230427-518.jpg"
+      ],
+      "shared_points": 4357,
+      "median_angle_deg": 7.9
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        24,
+        135
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1641,
+        1125
+      ],
+      "zoom": 0.918,
+      "valid_a": 579541,
+      "valid_b": 561499,
+      "images": [
+        "KWAJ_CORSAIR_230427-517.jpg",
+        "KWAJ_CORSAIR_230427-518.jpg"
+      ],
+      "shared_points": 6589,
+      "median_angle_deg": 4.27
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        55,
+        246
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1933,
+        956
+      ],
+      "zoom": 0.994,
+      "valid_a": 373273,
+      "valid_b": 375303,
+      "images": [
+        "KWAJ_CORSAIR_230427-517.jpg",
+        "KWAJ_CORSAIR_230427-519.jpg"
+      ],
+      "shared_points": 4514,
+      "median_angle_deg": 8.81
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        28,
+        123
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1666,
+        1101
+      ],
+      "zoom": 1.0,
+      "valid_a": 587290,
+      "valid_b": 592943,
       "images": [
         "KWAJ_CORSAIR_230427-518.jpg",
         "KWAJ_CORSAIR_230427-519.jpg"
       ],
-      "points": 21836,
-      "status": "ok"
+      "shared_points": 6493,
+      "median_angle_deg": 4.28
     }
   ],
-  "note": "Pairwise stereo, arbitrary scale, estimated pinhole calibration; not multiview-fused or ground-truth validated."
+  "options": {
+    "neighbors": 3,
+    "min_shared": 40,
+    "min_angle": 2.0,
+    "good_angle": 6.0,
+    "max_angle": 35.0,
+    "max_disparities": 384,
+    "block_size": 5,
+    "uniqueness": 10,
+    "texture_var": 12.0,
+    "lr_tolerance": 1.0,
+    "depth_tolerance": 0.01,
+    "reproj_tolerance": 1.5,
+    "min_consistent": 3,
+    "fusion_stride": 2,
+    "voxel_pixels": 3.0
+  },
+  "seconds": 46.36810488900028,
+  "note": "Arbitrary SfM scale. Points agree with at least 3 other depth maps; not ground-truth validated.",
+  "sparse_agreement": {
+    "sparse_observations": 134244,
+    "covered_percent": 94.84,
+    "median_abs_relative_depth_error": 0.0019556711816153347,
+    "within_1pct": 92.54,
+    "within_2pct": 97.67,
+    "beyond_10pct": 0.34,
+    "in_front_beyond_5pct": 0.16,
+    "downscale": 4
+  }
 }

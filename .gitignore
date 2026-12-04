@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# Intermediate reconstruction files (re-created by reconstruct.py --keep-intermediate)
+database.db*
+*/*/models/
+*/*/images/
+# Large exports, re-created with export_clouds.py
+*/*/dense.ply
+rerun_results/
