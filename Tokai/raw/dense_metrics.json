@@ -1,78 +1,712 @@
 {
-  "points": 143422,
+  "method": "multi-view fused SGBM depth maps",
+  "points": 399925,
+  "fused_samples_before_voxel_merge": 1762531,
+  "voxel_size": 0.012811172649185175,
+  "median_observations_per_point": 13.0,
+  "views": 19,
+  "views_with_depth": 19,
   "pairs": [
     {
-      "pair": 0,
+      "status": "ok",
+      "disparity_range": [
+        -281,
+        -42
+      ],
+      "vertical": true,
+      "rectified_size": [
+        878,
+        2103
+      ],
+      "zoom": 0.573,
+      "valid_a": 165473,
+      "valid_b": 148370,
       "images": [
         "WAPA_SA2_Tokai_230219-2005.jpg",
-        "WAPA_SA2_Tokai_230219-2006.jpg"
+        "WAPA_SA2_Tokai_230219-2007.jpg"
       ],
-      "points": 0,
-      "status": "ok"
+      "shared_points": 477,
+      "median_angle_deg": 15.11
     },
     {
-      "pair": 2,
+      "status": "ok",
+      "disparity_range": [
+        -459,
+        -76
+      ],
+      "vertical": true,
+      "rectified_size": [
+        823,
+        2246
+      ],
+      "zoom": 0.739,
+      "valid_a": 51003,
+      "valid_b": 51532,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2005.jpg",
+        "WAPA_SA2_Tokai_230219-2008.jpg"
+      ],
+      "shared_points": 263,
+      "median_angle_deg": 16.25
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -507,
+        -124
+      ],
+      "vertical": true,
+      "rectified_size": [
+        997,
+        1735
+      ],
+      "zoom": 1.0,
+      "valid_a": 3371,
+      "valid_b": 2333,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2005.jpg",
+        "WAPA_SA2_Tokai_230219-2009.jpg"
+      ],
+      "shared_points": 112,
+      "median_angle_deg": 45.38
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -294,
+        -39
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1417,
+        1304
+      ],
+      "zoom": 0.923,
+      "valid_a": 246809,
+      "valid_b": 221422,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2006.jpg",
+        "WAPA_SA2_Tokai_230219-2007.jpg"
+      ],
+      "shared_points": 817,
+      "median_angle_deg": 14.92
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -457,
+        -74
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1217,
+        1316
+      ],
+      "zoom": 1.0,
+      "valid_a": 99127,
+      "valid_b": 85925,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2006.jpg",
+        "WAPA_SA2_Tokai_230219-2008.jpg"
+      ],
+      "shared_points": 586,
+      "median_angle_deg": 28.72
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -478,
+        -95
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1115,
+        1153
+      ],
+      "zoom": 1.0,
+      "valid_a": 5974,
+      "valid_b": 4347,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2006.jpg",
+        "WAPA_SA2_Tokai_230219-2009.jpg"
+      ],
+      "shared_points": 275,
+      "median_angle_deg": 40.88
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -293,
+        -38
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1308,
+        1201
+      ],
+      "zoom": 1.0,
+      "valid_a": 440127,
+      "valid_b": 377633,
       "images": [
         "WAPA_SA2_Tokai_230219-2007.jpg",
         "WAPA_SA2_Tokai_230219-2008.jpg"
       ],
-      "points": 749,
-      "status": "ok"
+      "shared_points": 1767,
+      "median_angle_deg": 13.7
     },
     {
-      "pair": 4,
+      "status": "ok",
+      "disparity_range": [
+        -452,
+        -69
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1308,
+        1084
+      ],
+      "zoom": 1.0,
+      "valid_a": 146957,
+      "valid_b": 143967,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2007.jpg",
+        "WAPA_SA2_Tokai_230219-2009.jpg"
+      ],
+      "shared_points": 1490,
+      "median_angle_deg": 26.47
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -298,
+        -43
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1288,
+        1223
+      ],
+      "zoom": 1.0,
+      "valid_a": 416511,
+      "valid_b": 453963,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2008.jpg",
+        "WAPA_SA2_Tokai_230219-2009.jpg"
+      ],
+      "shared_points": 2531,
+      "median_angle_deg": 11.62
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -478,
+        -95
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1234,
+        1237
+      ],
+      "zoom": 1.0,
+      "valid_a": 130777,
+      "valid_b": 163488,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2008.jpg",
+        "WAPA_SA2_Tokai_230219-2010.jpg"
+      ],
+      "shared_points": 1752,
+      "median_angle_deg": 21.97
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -297,
+        -42
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1349,
+        1017
+      ],
+      "zoom": 1.0,
+      "valid_a": 508765,
+      "valid_b": 552586,
       "images": [
         "WAPA_SA2_Tokai_230219-2009.jpg",
         "WAPA_SA2_Tokai_230219-2010.jpg"
       ],
-      "points": 38634,
-      "status": "ok"
+      "shared_points": 2479,
+      "median_angle_deg": 10.72
     },
     {
-      "pair": 7,
+      "status": "ok",
+      "disparity_range": [
+        -358,
+        -39
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1270,
+        1455
+      ],
+      "zoom": 0.741,
+      "valid_a": 525066,
+      "valid_b": 392858,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2010.jpg",
+        "WAPA_SA2_Tokai_230219-2011.jpg"
+      ],
+      "shared_points": 1792,
+      "median_angle_deg": 12.89
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -320,
+        -49
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1242,
+        857
+      ],
+      "zoom": 1.0,
+      "valid_a": 601933,
+      "valid_b": 550084,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2011.jpg",
+        "WAPA_SA2_Tokai_230219-2012.jpg"
+      ],
+      "shared_points": 2775,
+      "median_angle_deg": 13.27
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -477,
+        -94
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1213,
+        897
+      ],
+      "zoom": 1.0,
+      "valid_a": 371186,
+      "valid_b": 317661,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2011.jpg",
+        "WAPA_SA2_Tokai_230219-2013.jpg"
+      ],
+      "shared_points": 2255,
+      "median_angle_deg": 25.38
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -317,
+        -46
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1228,
+        866
+      ],
+      "zoom": 1.0,
+      "valid_a": 631252,
+      "valid_b": 589924,
       "images": [
         "WAPA_SA2_Tokai_230219-2012.jpg",
         "WAPA_SA2_Tokai_230219-2013.jpg"
       ],
-      "points": 40258,
-      "status": "ok"
+      "shared_points": 3161,
+      "median_angle_deg": 12.47
     },
     {
-      "pair": 9,
+      "status": "ok",
+      "disparity_range": [
+        -487,
+        -104
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1202,
+        951
+      ],
+      "zoom": 1.0,
+      "valid_a": 312372,
+      "valid_b": 256799,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2012.jpg",
+        "WAPA_SA2_Tokai_230219-2014.jpg"
+      ],
+      "shared_points": 1948,
+      "median_angle_deg": 28.08
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -408,
+        -57
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1219,
+        894
+      ],
+      "zoom": 1.0,
+      "valid_a": 579990,
+      "valid_b": 523441,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2013.jpg",
+        "WAPA_SA2_Tokai_230219-2014.jpg"
+      ],
+      "shared_points": 2568,
+      "median_angle_deg": 15.74
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -446,
+        -63
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1280,
+        1002
+      ],
+      "zoom": 1.0,
+      "valid_a": 573896,
+      "valid_b": 497825,
       "images": [
         "WAPA_SA2_Tokai_230219-2014.jpg",
         "WAPA_SA2_Tokai_230219-2015.jpg"
       ],
-      "points": 18325,
-      "status": "ok"
+      "shared_points": 1759,
+      "median_angle_deg": 16.52
     },
     {
-      "pair": 12,
+      "status": "ok",
+      "disparity_range": [
+        -447,
+        -64
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1359,
+        1009
+      ],
+      "zoom": 1.0,
+      "valid_a": 550747,
+      "valid_b": 459100,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2015.jpg",
+        "WAPA_SA2_Tokai_230219-2016.jpg"
+      ],
+      "shared_points": 1786,
+      "median_angle_deg": 15.43
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -511,
+        -128
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1284,
+        1113
+      ],
+      "zoom": 1.0,
+      "valid_a": 192178,
+      "valid_b": 163578,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2015.jpg",
+        "WAPA_SA2_Tokai_230219-2017.jpg"
+      ],
+      "shared_points": 1219,
+      "median_angle_deg": 28.44
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -399,
+        -64
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1245,
+        916
+      ],
+      "zoom": 1.0,
+      "valid_a": 603512,
+      "valid_b": 580320,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2016.jpg",
+        "WAPA_SA2_Tokai_230219-2017.jpg"
+      ],
+      "shared_points": 2154,
+      "median_angle_deg": 13.87
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -529,
+        -146
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1274,
+        1005
+      ],
+      "zoom": 1.0,
+      "valid_a": 169401,
+      "valid_b": 154453,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2016.jpg",
+        "WAPA_SA2_Tokai_230219-2018.jpg"
+      ],
+      "shared_points": 1445,
+      "median_angle_deg": 29.43
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -463,
+        -80
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1304,
+        893
+      ],
+      "zoom": 1.0,
+      "valid_a": 522094,
+      "valid_b": 456158,
       "images": [
         "WAPA_SA2_Tokai_230219-2017.jpg",
         "WAPA_SA2_Tokai_230219-2018.jpg"
       ],
-      "points": 15848,
-      "status": "ok"
+      "shared_points": 2033,
+      "median_angle_deg": 16.07
     },
     {
-      "pair": 14,
+      "status": "ok",
+      "disparity_range": [
+        -462,
+        -79
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1145,
+        882
+      ],
+      "zoom": 1.0,
+      "valid_a": 542710,
+      "valid_b": 551509,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2018.jpg",
+        "WAPA_SA2_Tokai_230219-2019.jpg"
+      ],
+      "shared_points": 2271,
+      "median_angle_deg": 18.0
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -461,
+        -78
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1147,
+        950
+      ],
+      "zoom": 1.0,
+      "valid_a": 556135,
+      "valid_b": 552145,
       "images": [
         "WAPA_SA2_Tokai_230219-2019.jpg",
         "WAPA_SA2_Tokai_230219-2020.jpg"
       ],
-      "points": 21688,
-      "status": "ok"
+      "shared_points": 2880,
+      "median_angle_deg": 22.08
     },
     {
-      "pair": 17,
+      "status": "ok",
+      "disparity_range": [
+        -520,
+        -137
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1111,
+        1122
+      ],
+      "zoom": 1.0,
+      "valid_a": 207510,
+      "valid_b": 162294,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2019.jpg",
+        "WAPA_SA2_Tokai_230219-2021.jpg"
+      ],
+      "shared_points": 2196,
+      "median_angle_deg": 42.91
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -442,
+        -59
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1207,
+        1018
+      ],
+      "zoom": 1.0,
+      "valid_a": 660444,
+      "valid_b": 629003,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2020.jpg",
+        "WAPA_SA2_Tokai_230219-2021.jpg"
+      ],
+      "shared_points": 3518,
+      "median_angle_deg": 18.94
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -495,
+        -112
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1303,
+        1223
+      ],
+      "zoom": 1.0,
+      "valid_a": 247438,
+      "valid_b": 182212,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2020.jpg",
+        "WAPA_SA2_Tokai_230219-2022.jpg"
+      ],
+      "shared_points": 2417,
+      "median_angle_deg": 37.37
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -545,
+        -162
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1154,
+        1450
+      ],
+      "zoom": 1.0,
+      "valid_a": 74033,
+      "valid_b": 35337,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2020.jpg",
+        "WAPA_SA2_Tokai_230219-2023.jpg"
+      ],
+      "shared_points": 591,
+      "median_angle_deg": 51.55
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -437,
+        -54
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1342,
+        1118
+      ],
+      "zoom": 1.0,
+      "valid_a": 653449,
+      "valid_b": 552473,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2021.jpg",
+        "WAPA_SA2_Tokai_230219-2022.jpg"
+      ],
+      "shared_points": 2861,
+      "median_angle_deg": 17.12
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -491,
+        -108
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1181,
+        1156
+      ],
+      "zoom": 1.0,
+      "valid_a": 122879,
+      "valid_b": 98575,
+      "images": [
+        "WAPA_SA2_Tokai_230219-2021.jpg",
+        "WAPA_SA2_Tokai_230219-2023.jpg"
+      ],
+      "shared_points": 1026,
+      "median_angle_deg": 34.91
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -437,
+        -54
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1148,
+        951
+      ],
+      "zoom": 1.0,
+      "valid_a": 333681,
+      "valid_b": 332769,
       "images": [
         "WAPA_SA2_Tokai_230219-2022.jpg",
         "WAPA_SA2_Tokai_230219-2023.jpg"
       ],
-      "points": 7920,
-      "status": "ok"
+      "shared_points": 1008,
+      "median_angle_deg": 19.21
     }
   ],
-  "note": "Pairwise stereo, arbitrary scale, estimated pinhole calibration; not multiview-fused or ground-truth validated."
+  "options": {
+    "neighbors": 3,
+    "min_shared": 40,
+    "min_angle": 2.0,
+    "good_angle": 6.0,
+    "max_angle": 35.0,
+    "max_disparities": 384,
+    "block_size": 5,
+    "uniqueness": 10,
+    "texture_var": 12.0,
+    "lr_tolerance": 1.0,
+    "depth_tolerance": 0.01,
+    "reproj_tolerance": 1.5,
+    "min_consistent": 3,
+    "fusion_stride": 2,
+    "voxel_pixels": 3.0
+  },
+  "seconds": 37.37461866800004,
+  "note": "Arbitrary SfM scale. Points agree with at least 3 other depth maps; not ground-truth validated.",
+  "sparse_agreement": {
+    "sparse_observations": 56520,
+    "covered_percent": 86.64,
+    "median_abs_relative_depth_error": 0.0019857293272187836,
+    "within_1pct": 95.68,
+    "within_2pct": 98.8,
+    "beyond_10pct": 0.65,
+    "in_front_beyond_5pct": 0.01,
+    "downscale": 4
+  }
 }

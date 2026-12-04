@@ -1,39 +1,124 @@
-"""Build a completely offline HTML explorer from measured reconstruction outputs."""
+"""Build the self-contained offline HTML viewer and benchmark.csv from measured runs.
+
+Usage:
+    python build_demo.py --data /path/to/Submerged3D            # runs in <repo>/<Scene>/<variant>/
+    python build_demo.py --data DATA --results rerun_results     # runs elsewhere
+"""
 from pathlib import Path
-import argparse,json,base64,csv
-import numpy as np,cv2,pycolmap as pc
-from scipy.spatial import cKDTree
+import argparse
+import base64
+import csv
+import json
+
+import cv2
+import numpy as np
+import pycolmap as pc
 from plotly.offline import get_plotlyjs
 
+from reconstruct import enhance
 
-def build(root,data):
-    root,data=Path(root),Path(data); assets={};rows=[]
-    for metric in sorted((root/'results').glob('*/*/metrics.json')):
-        m=json.loads(metric.read_text());rows.append({k:v for k,v in m.items() if k not in ['config','cameras','estimated_intrinsics']})
-        if m['status']!='reconstructed':continue
-        folder=metric.parent;cloud=np.load(folder/'cloud.npz');xyz=cloud['xyz'];center=np.median(xyz,axis=0);scale=float(np.percentile(np.linalg.norm(xyz-center,axis=1),90))
-        rec=pc.Reconstruction(folder/'selected');views=sorted([im for im in rec.images.values() if im.has_pose],key=lambda im:im.name)
-        rotation=views[len(views)//2].cam_from_world().rotation.matrix()
-        basis=np.array([[1,0,0],[0,0,1],[0,-1,0.]])@rotation
-        key=m['scene']+'/'+m['variant'];rng=np.random.default_rng(42)
-        def pack(x,c,err=None,track=None):
-            ind=np.arange(len(x));
-            if len(x)>45000:ind=rng.choice(len(x),45000,replace=False)
-            return {'xyz':np.round(((x[ind]-center)@basis.T)/scale,5).tolist(),'rgb':c[ind].tolist(),'error':np.round(err[ind],3).tolist() if err is not None else None,'track':track[ind].tolist() if track is not None else None}
-        payload={'metrics':m,'sparse':pack(xyz,cloud['rgb'],cloud['error'],cloud['track']),'center':center.tolist(),'scale':scale,
-          'cameras':np.round(((np.array([c['center'] for c in sorted(m['cameras'],key=lambda c:c['name'])])-center)@basis.T)/scale,5).tolist()}
-        if (folder/'dense.npz').exists():
-            dense=np.load(folder/'dense.npz');x=dense['xyz'];c=dense['rgb']
-            if len(x)>20:
-                dist,_=cKDTree(x).query(x,k=9,workers=4);avg=dist[:,1:].mean(axis=1);keep=avg<=np.mean(avg)+2*np.std(avg)
-                payload['dense']=pack(x[keep],c[keep]);payload['dense_count']=int(keep.sum());payload['dense_total']=len(x)
-        p=sorted((data/m['scene']/'input').glob('*.jpg'))[8];im=cv2.imread(str(p));im=cv2.resize(im,(640,360));lab=cv2.cvtColor(im,cv2.COLOR_BGR2LAB);lab[:,:,0]=cv2.createCLAHE(2,(8,8)).apply(lab[:,:,0]);en=cv2.cvtColor(lab,cv2.COLOR_LAB2BGR)
-        def uri(a):return 'data:image/jpeg;base64,'+base64.b64encode(cv2.imencode('.jpg',a,[cv2.IMWRITE_JPEG_QUALITY,80])[1]).decode()
-        payload['original']=uri(im);payload['enhanced']=uri(en);assets[key]=payload
-    with (root/'results'/'benchmark.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
-    template=(root/'viewer_template.html').read_text();html=template.replace('/*PLOTLY*/',get_plotlyjs()).replace('/*DATA*/',json.dumps(assets,separators=(',',':')))
-    (root/'AquaRecon.html').write_text(html)
+BENCHMARK_FIELDS = ['scene', 'variant', 'input_images', 'fingerprint', 'seconds', 'models', 'scale', 'status',
+                    'camera_model', 'registered_images', 'points_raw', 'points_filtered', 'mean_reprojection_px',
+                    'median_point_error_px', 'p95_point_error_px', 'median_track_length',
+                    'mean_track_length_filtered', 'observations_filtered', 'median_triangulation_angle_deg',
+                    'verified_pairs', 'dense_points', 'dense_coverage_percent', 'dense_median_rel_depth_error',
+                    'dense_within_2pct', 'dense_beyond_10pct']
+MAX_SPARSE, MAX_DENSE = 45000, 60000
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('.'));p.add_argument('--data',type=Path,required=True);a=p.parse_args();build(a.root,a.data)
+
+def benchmark_row(m, dense_metrics):
+    row = {k: m.get(k) for k in BENCHMARK_FIELDS}
+    row['camera_model'] = (m.get('estimated_intrinsics') or [{}])[0].get('model')
+    if dense_metrics:
+        agreement = dense_metrics.get('sparse_agreement', {})
+        row.update(dense_points=dense_metrics['points'], dense_coverage_percent=agreement.get('covered_percent'),
+                   dense_median_rel_depth_error=agreement.get('median_abs_relative_depth_error'),
+                   dense_within_2pct=agreement.get('within_2pct'), dense_beyond_10pct=agreement.get('beyond_10pct'))
+    return row
+
+
+def build(results, data, template, out_html, out_csv):
+    results, data = Path(results), Path(data)
+    assets, rows = {}, []
+    for metric in sorted(results.glob('*/*/metrics.json')):
+        m = json.loads(metric.read_text())
+        folder = metric.parent
+        dense_metrics = json.loads((folder / 'dense_metrics.json').read_text()) if (folder / 'dense_metrics.json').exists() else None
+        rows.append(benchmark_row(m, dense_metrics))
+        if m['status'] != 'reconstructed':
+            continue
+        cloud = np.load(folder / 'cloud.npz')
+        xyz = cloud['xyz']
+        center = np.median(xyz, axis=0)
+        scale = float(np.percentile(np.linalg.norm(xyz - center, axis=1), 90))
+        rec = pc.Reconstruction(str(folder / 'selected'))
+        views = sorted([im for im in rec.images.values() if im.has_pose], key=lambda im: im.name)
+        # Display frame: look along the middle camera, with image "up" pointing up on screen.
+        rotation = np.asarray(views[len(views) // 2].cam_from_world().rotation.matrix())
+        basis = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0.]]) @ rotation
+        key = m['scene'] + '/' + m['variant']
+        rng = np.random.default_rng(42)
+
+        def pack(x, c, limit, **extra):
+            ind = np.arange(len(x))
+            if len(x) > limit:
+                ind = np.sort(rng.choice(len(x), limit, replace=False))
+            out = {'xyz': np.round(((x[ind] - center) @ basis.T) / scale, 4).tolist(), 'rgb': c[ind].tolist()}
+            for name, (values, digits) in extra.items():
+                out[name] = np.round(values[ind].astype(float), digits).tolist()
+            return out
+
+        sparse_extra = {'error': (cloud['error'], 3), 'track': (cloud['track'], 0)}
+        if 'angle' in cloud:
+            sparse_extra['angle'] = (cloud['angle'], 1)
+        centers = np.array([c['center'] for c in sorted(m['cameras'], key=lambda c: c['name'])])
+        axes = np.array([np.asarray(im.cam_from_world().rotation.matrix())[2] for im in views])
+        payload = {'metrics': {k: v for k, v in m.items() if k not in ('config', 'cameras')},
+                   'sparse': pack(xyz, cloud['rgb'], MAX_SPARSE, **sparse_extra), 'center': center.tolist(),
+                   'scale': scale,
+                   'cameras': np.round(((centers - center) @ basis.T) / scale, 4).tolist(),
+                   'camera_axes': np.round(axes @ basis.T, 4).tolist()}
+        if (folder / 'dense.npz').exists():
+            dense = np.load(folder / 'dense.npz')
+            payload['dense'] = pack(dense['xyz'].astype(float), dense['rgb'], MAX_DENSE)
+            payload['dense_count'] = int(len(dense['xyz']))
+            if dense_metrics:
+                payload['dense_metrics'] = {k: dense_metrics.get(k) for k in ('method', 'points', 'median_observations_per_point', 'views_with_depth', 'views')}
+                payload['dense_metrics']['agreement'] = dense_metrics.get('sparse_agreement')
+        photos = sorted((data / m['scene'] / 'input').glob('*.jpg'))
+        im = cv2.resize(cv2.imread(str(photos[min(8, len(photos) - 1)])), (640, 360), interpolation=cv2.INTER_AREA)
+
+        def uri(a):
+            return 'data:image/jpeg;base64,' + base64.b64encode(cv2.imencode('.jpg', a, [cv2.IMWRITE_JPEG_QUALITY, 80])[1]).decode()
+
+        payload['original'] = uri(im)
+        payload['enhanced'] = uri(enhance(im))
+        assets[key] = payload
+    if not rows:
+        raise SystemExit(f'No runs found under {results}')
+    with Path(out_csv).open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=BENCHMARK_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    html = Path(template).read_text()
+    for marker in ('/*PLOTLY*/', '/*DATA*/'):
+        if html.count(marker) != 1:
+            raise ValueError(f'template must contain {marker} exactly once')
+    # Escape "</" so data can never close the <script> element early.
+    payload_json = json.dumps(assets, separators=(',', ':')).replace('</', '<\\/')
+    html = html.replace('/*PLOTLY*/', get_plotlyjs()).replace('/*DATA*/', payload_json)
+    Path(out_html).write_text(html)
+    return assets, rows
+
+
+if __name__ == '__main__':
+    here = Path(__file__).resolve().parent
+    p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    p.add_argument('--data', type=Path, required=True, help='Submerged3D folder (for the photo previews)')
+    p.add_argument('--results', type=Path, default=here, help='folder holding <Scene>/<variant>/ runs')
+    p.add_argument('--template', type=Path, default=here / 'viewer_template.html')
+    p.add_argument('--html', type=Path, default=here / 'AquaRecon.html')
+    p.add_argument('--csv', type=Path, default=here / 'benchmark.csv')
+    a = p.parse_args()
+    build(a.results, a.data, a.template, a.html, a.csv)
+    print(f'wrote {a.html} and {a.csv}')

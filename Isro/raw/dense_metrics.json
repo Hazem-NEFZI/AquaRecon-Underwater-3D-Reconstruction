@@ -1,78 +1,838 @@
 {
-  "points": 46313,
+  "method": "multi-view fused SGBM depth maps",
+  "points": 187384,
+  "fused_samples_before_voxel_merge": 999317,
+  "voxel_size": 0.0455861689354512,
+  "median_observations_per_point": 18.0,
+  "views": 20,
+  "views_with_depth": 20,
   "pairs": [
     {
-      "pair": 0,
+      "status": "ok",
+      "disparity_range": [
+        10,
+        89
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1953,
+        946
+      ],
+      "zoom": 0.952,
+      "valid_a": 504766,
+      "valid_b": 501444,
       "images": [
         "ISRO_SA1_America_220529-2618.jpg",
         "ISRO_SA1_America_220529-2619.jpg"
       ],
-      "points": 19814,
-      "status": "ok"
+      "shared_points": 1871,
+      "median_angle_deg": 2.23
     },
     {
-      "pair": 2,
+      "status": "ok",
+      "disparity_range": [
+        8,
+        103
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2585,
+        715
+      ],
+      "zoom": 0.588,
+      "valid_a": 428360,
+      "valid_b": 459209,
       "images": [
-        "ISRO_SA1_America_220529-2620.jpg",
+        "ISRO_SA1_America_220529-2618.jpg",
+        "ISRO_SA1_America_220529-2620.jpg"
+      ],
+      "shared_points": 1455,
+      "median_angle_deg": 2.77
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        21,
+        180
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2458,
+        752
+      ],
+      "zoom": 0.553,
+      "valid_a": 429880,
+      "valid_b": 344155,
+      "images": [
+        "ISRO_SA1_America_220529-2618.jpg",
         "ISRO_SA1_America_220529-2621.jpg"
       ],
-      "points": 92,
-      "status": "ok"
+      "shared_points": 1214,
+      "median_angle_deg": 8.17
     },
     {
-      "pair": 5,
+      "status": "ok",
+      "disparity_range": [
+        25,
+        168
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1595,
+        1158
+      ],
+      "zoom": 0.918,
+      "valid_a": 330162,
+      "valid_b": 309540,
+      "images": [
+        "ISRO_SA1_America_220529-2622.jpg",
+        "ISRO_SA1_America_220529-2623.jpg"
+      ],
+      "shared_points": 1176,
+      "median_angle_deg": 5.83
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        32,
+        223
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2049,
+        902
+      ],
+      "zoom": 0.759,
+      "valid_a": 273792,
+      "valid_b": 262075,
+      "images": [
+        "ISRO_SA1_America_220529-2622.jpg",
+        "ISRO_SA1_America_220529-2624.jpg"
+      ],
+      "shared_points": 1140,
+      "median_angle_deg": 9.43
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        11,
+        90
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1949,
+        948
+      ],
+      "zoom": 0.724,
+      "valid_a": 333712,
+      "valid_b": 353942,
       "images": [
         "ISRO_SA1_America_220529-2623.jpg",
         "ISRO_SA1_America_220529-2624.jpg"
       ],
-      "points": 15557,
-      "status": "ok"
+      "shared_points": 1297,
+      "median_angle_deg": 3.5
     },
     {
-      "pair": 7,
+      "status": "ok",
+      "disparity_range": [
+        70,
+        389
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2670,
+        692
+      ],
+      "zoom": 0.536,
+      "valid_a": 39310,
+      "valid_b": 32045,
+      "images": [
+        "ISRO_SA1_America_220529-2624.jpg",
+        "ISRO_SA1_America_220529-2635.jpg"
+      ],
+      "shared_points": 96,
+      "median_angle_deg": 30.86
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        54,
+        341
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2709,
+        682
+      ],
+      "zoom": 0.53,
+      "valid_a": 57722,
+      "valid_b": 55531,
       "images": [
         "ISRO_SA1_America_220529-2625.jpg",
-        "ISRO_SA1_America_220529-2626.jpg"
+        "ISRO_SA1_America_220529-2634.jpg"
       ],
-      "points": 0,
-      "status": "ok"
+      "shared_points": 141,
+      "median_angle_deg": 25.25
     },
     {
-      "pair": 10,
+      "status": "ok",
+      "disparity_range": [
+        76,
+        459
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2786,
+        664
+      ],
+      "zoom": 0.657,
+      "valid_a": 30295,
+      "valid_b": 29611,
       "images": [
-        "ISRO_SA1_America_220529-2628.jpg",
+        "ISRO_SA1_America_220529-2625.jpg",
+        "ISRO_SA1_America_220529-2635.jpg"
+      ],
+      "shared_points": 100,
+      "median_angle_deg": 29.6
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        77,
+        460
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2992,
+        618
+      ],
+      "zoom": 0.623,
+      "valid_a": 26970,
+      "valid_b": 22699,
+      "images": [
+        "ISRO_SA1_America_220529-2625.jpg",
+        "ISRO_SA1_America_220529-2636.jpg"
+      ],
+      "shared_points": 66,
+      "median_angle_deg": 33.6
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        65,
+        448
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2421,
+        763
+      ],
+      "zoom": 0.721,
+      "valid_a": 51247,
+      "valid_b": 51798,
+      "images": [
+        "ISRO_SA1_America_220529-2626.jpg",
+        "ISRO_SA1_America_220529-2634.jpg"
+      ],
+      "shared_points": 168,
+      "median_angle_deg": 22.97
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        79,
+        462
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2745,
+        673
+      ],
+      "zoom": 0.736,
+      "valid_a": 33892,
+      "valid_b": 34703,
+      "images": [
+        "ISRO_SA1_America_220529-2626.jpg",
+        "ISRO_SA1_America_220529-2635.jpg"
+      ],
+      "shared_points": 113,
+      "median_angle_deg": 27.45
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        82,
+        465
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2874,
+        643
+      ],
+      "zoom": 0.725,
+      "valid_a": 31564,
+      "valid_b": 30813,
+      "images": [
+        "ISRO_SA1_America_220529-2626.jpg",
+        "ISRO_SA1_America_220529-2636.jpg"
+      ],
+      "shared_points": 90,
+      "median_angle_deg": 31.29
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        9,
+        88
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1773,
+        1042
+      ],
+      "zoom": 0.977,
+      "valid_a": 209922,
+      "valid_b": 228042,
+      "images": [
+        "ISRO_SA1_America_220529-2627.jpg",
+        "ISRO_SA1_America_220529-2628.jpg"
+      ],
+      "shared_points": 985,
+      "median_angle_deg": 2.3
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        17,
+        144
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2399,
+        770
+      ],
+      "zoom": 0.798,
+      "valid_a": 197832,
+      "valid_b": 203740,
+      "images": [
+        "ISRO_SA1_America_220529-2627.jpg",
         "ISRO_SA1_America_220529-2629.jpg"
       ],
-      "points": 900,
-      "status": "ok"
+      "shared_points": 881,
+      "median_angle_deg": 5.05
     },
     {
-      "pair": 12,
+      "status": "ok",
+      "disparity_range": [
+        37,
+        340
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2862,
+        646
+      ],
+      "zoom": 0.592,
+      "valid_a": 91684,
+      "valid_b": 81933,
+      "images": [
+        "ISRO_SA1_America_220529-2627.jpg",
+        "ISRO_SA1_America_220529-2633.jpg"
+      ],
+      "shared_points": 242,
+      "median_angle_deg": 15.9
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        35,
+        322
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2578,
+        717
+      ],
+      "zoom": 0.627,
+      "valid_a": 133635,
+      "valid_b": 112550,
+      "images": [
+        "ISRO_SA1_America_220529-2628.jpg",
+        "ISRO_SA1_America_220529-2633.jpg"
+      ],
+      "shared_points": 306,
+      "median_angle_deg": 14.64
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        68,
+        451
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2019,
+        915
+      ],
+      "zoom": 0.929,
+      "valid_a": 83977,
+      "valid_b": 83296,
+      "images": [
+        "ISRO_SA1_America_220529-2628.jpg",
+        "ISRO_SA1_America_220529-2634.jpg"
+      ],
+      "shared_points": 237,
+      "median_angle_deg": 19.12
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        36,
+        323
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2180,
+        847
+      ],
+      "zoom": 0.739,
+      "valid_a": 165756,
+      "valid_b": 134570,
+      "images": [
+        "ISRO_SA1_America_220529-2629.jpg",
+        "ISRO_SA1_America_220529-2633.jpg"
+      ],
+      "shared_points": 406,
+      "median_angle_deg": 12.4
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        69,
+        452
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1897,
+        971
+      ],
+      "zoom": 1.0,
+      "valid_a": 100746,
+      "valid_b": 88329,
+      "images": [
+        "ISRO_SA1_America_220529-2629.jpg",
+        "ISRO_SA1_America_220529-2634.jpg"
+      ],
+      "shared_points": 277,
+      "median_angle_deg": 16.52
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        32,
+        319
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1958,
+        944
+      ],
+      "zoom": 0.811,
+      "valid_a": 231674,
+      "valid_b": 176761,
       "images": [
         "ISRO_SA1_America_220529-2630.jpg",
-        "ISRO_SA1_America_220529-2631.jpg"
+        "ISRO_SA1_America_220529-2633.jpg"
       ],
-      "points": 5,
-      "status": "ok"
+      "shared_points": 475,
+      "median_angle_deg": 9.76
     },
     {
-      "pair": 15,
+      "status": "ok",
+      "disparity_range": [
+        59,
+        442
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1641,
+        887
+      ],
+      "zoom": 1.0,
+      "valid_a": 135832,
+      "valid_b": 100853,
+      "images": [
+        "ISRO_SA1_America_220529-2630.jpg",
+        "ISRO_SA1_America_220529-2634.jpg"
+      ],
+      "shared_points": 341,
+      "median_angle_deg": 13.86
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        80,
+        463
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1762,
+        762
+      ],
+      "zoom": 1.0,
+      "valid_a": 85363,
+      "valid_b": 66695,
+      "images": [
+        "ISRO_SA1_America_220529-2630.jpg",
+        "ISRO_SA1_America_220529-2635.jpg"
+      ],
+      "shared_points": 228,
+      "median_angle_deg": 18.14
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        32,
+        351
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1670,
+        1106
+      ],
+      "zoom": 0.934,
+      "valid_a": 244319,
+      "valid_b": 190780,
+      "images": [
+        "ISRO_SA1_America_220529-2631.jpg",
+        "ISRO_SA1_America_220529-2633.jpg"
+      ],
+      "shared_points": 574,
+      "median_angle_deg": 7.67
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        59,
+        442
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1411,
+        823
+      ],
+      "zoom": 1.0,
+      "valid_a": 142918,
+      "valid_b": 112274,
+      "images": [
+        "ISRO_SA1_America_220529-2631.jpg",
+        "ISRO_SA1_America_220529-2634.jpg"
+      ],
+      "shared_points": 394,
+      "median_angle_deg": 12.5
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        81,
+        464
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1514,
+        704
+      ],
+      "zoom": 1.0,
+      "valid_a": 86222,
+      "valid_b": 72446,
+      "images": [
+        "ISRO_SA1_America_220529-2631.jpg",
+        "ISRO_SA1_America_220529-2635.jpg"
+      ],
+      "shared_points": 273,
+      "median_angle_deg": 16.8
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        26,
+        265
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1742,
+        1047
+      ],
+      "zoom": 1.0,
+      "valid_a": 234315,
+      "valid_b": 207624,
+      "images": [
+        "ISRO_SA1_America_220529-2632.jpg",
+        "ISRO_SA1_America_220529-2633.jpg"
+      ],
+      "shared_points": 549,
+      "median_angle_deg": 5.94
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        52,
+        435
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1441,
+        799
+      ],
+      "zoom": 1.0,
+      "valid_a": 151476,
+      "valid_b": 139234,
+      "images": [
+        "ISRO_SA1_America_220529-2632.jpg",
+        "ISRO_SA1_America_220529-2634.jpg"
+      ],
+      "shared_points": 415,
+      "median_angle_deg": 11.31
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        77,
+        460
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1463,
+        704
+      ],
+      "zoom": 1.0,
+      "valid_a": 88549,
+      "valid_b": 89884,
+      "images": [
+        "ISRO_SA1_America_220529-2632.jpg",
+        "ISRO_SA1_America_220529-2635.jpg"
+      ],
+      "shared_points": 301,
+      "median_angle_deg": 15.82
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        87,
+        470
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1523,
+        741
+      ],
+      "zoom": 1.0,
+      "valid_a": 72638,
+      "valid_b": 61228,
+      "images": [
+        "ISRO_SA1_America_220529-2632.jpg",
+        "ISRO_SA1_America_220529-2636.jpg"
+      ],
+      "shared_points": 249,
+      "median_angle_deg": 16.95
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        94,
+        477
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1945,
+        895
+      ],
+      "zoom": 1.0,
+      "valid_a": 59062,
+      "valid_b": 36374,
+      "images": [
+        "ISRO_SA1_America_220529-2632.jpg",
+        "ISRO_SA1_America_220529-2637.jpg"
+      ],
+      "shared_points": 202,
+      "median_angle_deg": 16.49
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        26,
+        265
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1530,
+        909
+      ],
+      "zoom": 1.0,
+      "valid_a": 254887,
+      "valid_b": 258656,
       "images": [
         "ISRO_SA1_America_220529-2633.jpg",
         "ISRO_SA1_America_220529-2634.jpg"
       ],
-      "points": 9944,
-      "status": "ok"
+      "shared_points": 727,
+      "median_angle_deg": 5.62
     },
     {
-      "pair": 18,
+      "status": "ok",
+      "disparity_range": [
+        48,
+        431
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1554,
+        728
+      ],
+      "zoom": 1.0,
+      "valid_a": 189456,
+      "valid_b": 190258,
       "images": [
-        "ISRO_SA1_America_220529-2636.jpg",
+        "ISRO_SA1_America_220529-2633.jpg",
+        "ISRO_SA1_America_220529-2635.jpg"
+      ],
+      "shared_points": 584,
+      "median_angle_deg": 10.57
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        60,
+        443
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1467,
+        653
+      ],
+      "zoom": 1.0,
+      "valid_a": 160222,
+      "valid_b": 132871,
+      "images": [
+        "ISRO_SA1_America_220529-2633.jpg",
+        "ISRO_SA1_America_220529-2636.jpg"
+      ],
+      "shared_points": 454,
+      "median_angle_deg": 12.68
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        66,
+        449
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1982,
+        780
+      ],
+      "zoom": 1.0,
+      "valid_a": 138234,
+      "valid_b": 87170,
+      "images": [
+        "ISRO_SA1_America_220529-2633.jpg",
         "ISRO_SA1_America_220529-2637.jpg"
       ],
-      "points": 1,
-      "status": "ok"
+      "shared_points": 348,
+      "median_angle_deg": 14.08
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        23,
+        246
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1530,
+        855
+      ],
+      "zoom": 1.0,
+      "valid_a": 328186,
+      "valid_b": 336445,
+      "images": [
+        "ISRO_SA1_America_220529-2634.jpg",
+        "ISRO_SA1_America_220529-2635.jpg"
+      ],
+      "shared_points": 1233,
+      "median_angle_deg": 5.35
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        37,
+        308
+      ],
+      "vertical": false,
+      "rectified_size": [
+        1485,
+        776
+      ],
+      "zoom": 1.0,
+      "valid_a": 296961,
+      "valid_b": 246058,
+      "images": [
+        "ISRO_SA1_America_220529-2634.jpg",
+        "ISRO_SA1_America_220529-2636.jpg"
+      ],
+      "shared_points": 1044,
+      "median_angle_deg": 10.2
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        34,
+        321
+      ],
+      "vertical": false,
+      "rectified_size": [
+        2178,
+        848
+      ],
+      "zoom": 0.64,
+      "valid_a": 286875,
+      "valid_b": 191284,
+      "images": [
+        "ISRO_SA1_America_220529-2634.jpg",
+        "ISRO_SA1_America_220529-2637.jpg"
+      ],
+      "shared_points": 724,
+      "median_angle_deg": 13.01
     }
   ],
-  "note": "Pairwise stereo, arbitrary scale, estimated pinhole calibration; not multiview-fused or ground-truth validated."
+  "options": {
+    "neighbors": 3,
+    "min_shared": 40,
+    "min_angle": 2.0,
+    "good_angle": 6.0,
+    "max_angle": 35.0,
+    "max_disparities": 384,
+    "block_size": 5,
+    "uniqueness": 10,
+    "texture_var": 12.0,
+    "lr_tolerance": 1.0,
+    "depth_tolerance": 0.01,
+    "reproj_tolerance": 1.5,
+    "min_consistent": 3,
+    "fusion_stride": 2,
+    "voxel_pixels": 3.0
+  },
+  "seconds": 40.530760153999836,
+  "note": "Arbitrary SfM scale. Points agree with at least 3 other depth maps; not ground-truth validated.",
+  "sparse_agreement": {
+    "sparse_observations": 38481,
+    "covered_percent": 88.27,
+    "median_abs_relative_depth_error": 0.006202177978133508,
+    "within_1pct": 67.44,
+    "within_2pct": 88.24,
+    "beyond_10pct": 1.33,
+    "in_front_beyond_5pct": 1.22,
+    "downscale": 4
+  }
 }

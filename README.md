@@ -16,7 +16,7 @@
 ![License: MIT](https://img.shields.io/badge/Code-MIT-green)
 ![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey)
 
-<img src="reconstruction_preview.png" alt="AquaRecon 3D reconstruction preview" width="85%">
+<img src="reconstruction_preview.png" alt="AquaRecon: photographs of four shipwrecks next to their dense 3D reconstructions, rendered from the same camera and from a rotated viewpoint" width="85%">
 
 </div>
 
@@ -24,7 +24,7 @@
 
 ## Overview
 
-AquaRecon reconstructs **real deep-sea shipwrecks in 3D** from **80 underwater photographs** (4 scenes × 20 images, 720p). It recovers camera poses and sparse 3D structure with **structure-from-motion and bundle adjustment**, densifies the geometry with **pairwise stereo matching**, and lets you inspect every result in an **interactive 3D viewer** that runs directly in the browser.
+AquaRecon reconstructs **real deep-sea shipwrecks in 3D** from **80 underwater photographs** (4 scenes × 20 images, 720p). It recovers camera poses and sparse 3D structure with **structure-from-motion and bundle adjustment**, densifies the geometry with **multi-view stereo and depth-map fusion**, and lets you inspect every result in an **interactive 3D viewer** that runs directly in the browser.
 
 The project also asks a practical question: **does contrast enhancement help underwater reconstruction?** Each scene is reconstructed twice, from the raw images and from CLAHE-enhanced images, and the results are compared with quantitative metrics.
 
@@ -34,33 +34,44 @@ The project also asks a practical question: **does contrast enhancement help und
 
 ## Key results
 
-| Scene | Input | Registered views | Filtered 3D points | Mean reprojection error |
-|---|---|:---:|---:|---:|
-| Cormoran | raw | 20/20 | 7,958 | 0.888 px |
-| Cormoran | CLAHE | 20/20 | 7,321 | 0.917 px |
-| Isro | raw | 20/20 | 6,375 | 0.897 px |
-| Isro | CLAHE | 20/20 | 7,344 | 0.925 px |
-| **Kwaj** | **raw** | **20/20** | **16,045** | **0.674 px** |
-| Kwaj | CLAHE | 20/20 | 15,904 | 0.695 px |
-| Tokai | raw | 19/20 | 7,941 | 0.912 px |
-| Tokai | CLAHE | 19/20 | 8,243 | 0.896 px |
+| Scene | Input | Registered views | Filtered 3D points | Mean reprojection error | Dense fused points |
+|---|---|:---:|---:|---:|---:|
+| Cormoran | raw | 20/20 | 16,559 | 0.378 px | 233,376 |
+| Cormoran | CLAHE | 20/20 | 17,446 | 0.377 px | – |
+| Isro | raw | 20/20 | 9,221 | 0.412 px | 187,384 |
+| Isro | CLAHE | 20/20 | 10,024 | 0.423 px | – |
+| **Kwaj** | **raw** | **20/20** | **28,317** | **0.308 px** | **341,644** |
+| Kwaj | CLAHE | 20/20 | 26,925 | 0.315 px | – |
+| Tokai | raw | 19/20 | 15,862 | 0.395 px | 399,925 |
+| Tokai | CLAHE | 19/20 | 16,915 | 0.375 px | – |
 
-- **79 of 80 cameras registered** across the four wrecks (one Tokai image could not be registered in either variant).
-- **Sub-pixel accuracy:** every run has a mean reprojection error below 1 px; the best run (Kwaj, raw) reaches **0.674 px** with 16,045 filtered points.
-- **Enhancement is scene-dependent:** CLAHE increased the number of retained points on Isro and Tokai but decreased it on Cormoran and Kwaj. It is not assumed to help every scene.
-- **Dense stereo:** from 46,313 (Isro) to 177,191 (Kwaj) pairwise dense points before outlier filtering.
+- **79 of 80 cameras registered** across the four wrecks. The unregistered Tokai image shares only about a dozen triangulated points with the others, too few for a reliable pose.
+- **The images have non-square pixels.** All eight runs independently estimate a horizontal/vertical focal-length ratio of **1.185–1.187**, which matches 32/27 = 1.185: 3:2 photographs resized to 16:9. Modelling it (OPENCV camera) more than halves the reprojection error.
+- **Sparse:** 36–138 % more quality-filtered 3D points than the previous version of this pipeline, with mean reprojection error down from 0.67–0.93 px to **0.31–0.42 px**.
+- **Dense:** every fused point is supported by at least four agreeing depth maps. Rendered into each view, the dense clouds agree with the independent sparse points to a **median relative depth difference of 0.20–0.62 %**, covering 87–95 % of the sparse observations.
+- **Enhancement is scene-dependent:** CLAHE retained more sparse points on Cormoran, Isro and Tokai and fewer on Kwaj. It is not assumed to help every scene.
 
-Full results: [`benchmark.csv`](benchmark.csv) · [`validation.json`](validation.json) · [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md)
+Full results: [`benchmark.csv`](benchmark.csv) · [`validation.json`](validation.json) · [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md) (ablation, before/after comparison, repeatability)
+
+### What changed in this version
+
+| | Previous version | This version |
+|---|---|---|
+| Camera model | `SIMPLE_RADIAL` (one focal length) | `OPENCV` (fx, fy, radial + tangential) |
+| Features | SIFT, 8,192 per image | DSP-SIFT with affine shape, 16,384 per image, lower peak threshold |
+| Sparse filter | ≥ 3 views, ≤ 2 px | ≥ 3 views, ≤ 2 px, triangulation angle ≥ 2° |
+| Dense stereo | 8 consecutive pairs, fixed 256 px search, pairwise points | pairs chosen by shared points and angle, search range from sparse points, depth maps for both views, 4-view consistency fusion |
+| Dense vs sparse agreement, Kwaj (median) | 0.97 % (45 % of observations covered) | 0.20 % (95 % covered) |
 
 ---
 
 ## Example: stereo on the Kwaj wreck
 
-| Rectified stereo pair | Disparity map (SGBM) |
+| Rectified stereo pair | Disparity map (SGBM, rejected pixels dark) |
 |:---:|:---:|
 | <img src="Kwaj/raw/rectified.jpg" alt="Rectified stereo pair" width="100%"> | <img src="Kwaj/raw/disparity.jpg" alt="Disparity map" width="100%"> |
 
-The image pair is first **rectified** using the camera poses estimated by structure-from-motion, then matched with **OpenCV SGBM** to produce a disparity map, which is converted into 3D points.
+Each pair is **rectified** at full resolution with the camera poses and calibration estimated by structure-from-motion, then matched with **OpenCV SGBM** in both directions. The shown pair is the scene's most productive one.
 
 ---
 
@@ -70,24 +81,27 @@ The image pair is first **rectified** using the camera poses estimated by struct
 flowchart LR
     A[80 underwater images] --> B[Image audit<br/>SHA-256 fingerprints]
     B --> C{Input variant}
-    C -->|raw| D[SIFT + RootSIFT<br/>features]
+    C -->|raw| D[DSP-SIFT + RootSIFT<br/>affine shape, 16k features]
     C -->|CLAHE on luminance| D
     D --> E[Exhaustive matching<br/>+ geometric verification]
-    E --> F[Incremental SfM<br/>+ bundle adjustment]
-    F --> G[Quality filtering<br/>≥ 3 views, ≤ 2 px error]
-    G --> H[Pairwise stereo rectification<br/>+ SGBM densification]
+    E --> F[Incremental SfM<br/>+ bundle adjustment<br/>OPENCV camera]
+    F --> G[Quality filtering<br/>≥ 3 views, ≤ 2 px, ≥ 2°]
+    G --> H[View selection<br/>+ full-resolution rectification<br/>+ SGBM depth maps]
+    H --> K[Multi-view consistency<br/>fusion + voxel merge]
     G --> I[Benchmark metrics<br/>CSV + validation]
-    H --> J[Interactive 3D viewer<br/>HTML + Plotly]
+    K --> I
+    K --> J[Interactive 3D viewer<br/>HTML + Plotly]
     I --> J
 ```
 
-1. **Image audit:** all 80 images are fingerprinted with SHA-256, so every run is traceable to its exact inputs.
+1. **Image audit:** all 80 images are fingerprinted with SHA-256, so every run is traceable to its exact inputs and configuration.
 2. **Two input variants:** original RGB images and CLAHE applied to the luminance channel only (clip limit 2, 8×8 tiles).
-3. **Structure-from-motion (PyCOLMAP):** SIFT features with RootSIFT normalisation, exhaustive matching, robust geometric verification, incremental reconstruction and **bundle adjustment**, with one shared `SIMPLE_RADIAL` camera model per scene.
-4. **Quality filtering:** only 3D points seen in **at least 3 images** with a **mean reprojection error ≤ 2 px** are kept.
-5. **Dense stereo:** pairwise rectification (horizontal or vertical), **SGBM** matching, left-right consistency check, texture and validity masks, positive-depth check and a sparse-depth envelope to reject implausible points.
-6. **Validation:** synthetic geometry tests, plus an independent reprojection of every saved model (finite coordinates, no observation behind a camera).
-7. **Inspection viewer:** a single self-contained HTML file with camera poses, reprojection-error colouring, raw vs enhanced image comparison and point-to-point distance measurement.
+3. **Structure-from-motion (PyCOLMAP):** DSP-SIFT features with affine-shape estimation and RootSIFT normalisation (up to 16,384 per image, peak threshold 0.0045 for low-contrast water), exhaustive matching, robust geometric verification, incremental reconstruction and **bundle adjustment**, with one shared `OPENCV` camera per scene.
+4. **Quality filtering:** only 3D points seen in **at least 3 images**, with a **mean reprojection error ≤ 2 px** and a **triangulation angle ≥ 2°**, are kept.
+5. **Dense stereo:** for every view, up to three partners are chosen by the number of shared sparse points and their triangulation angle (pairs that cannot be rectified, such as forward motion, are replaced by the next best). Each pair is rectified straight from the photographs onto a full-resolution canvas, matched with **SGBM** in a disparity range set by the sparse points, and filtered with a two-way left-right check, texture and validity masks. Each pair gives depth maps for both of its views.
+6. **Fusion:** a pixel's 3D point is kept only if it agrees in depth (1 %) and reprojection (1.5 px) with **at least three other views' depth maps**. Agreeing estimates are averaged, merged on a voxel grid of three ground-sampling distances, and isolated points are removed. Normals come from the depth maps.
+7. **Validation:** unit tests (synthetic stereo, camera models, fusion, metrics), an independent reprojection of every saved model, and a dense-vs-sparse depth agreement check for every dense cloud.
+8. **Inspection viewer:** a single self-contained HTML file with camera poses and viewing directions, colouring by reprojection error, triangulation angle or track length, raw vs enhanced image comparison and point-to-point distance measurement.
 
 ---
 
@@ -96,9 +110,9 @@ flowchart LR
 **[Open the live 3D viewer](https://hazem-nefzi.github.io/AquaRecon-Underwater-3D-Reconstruction/AquaRecon.html)** (Chrome, Edge or Firefox, with WebGL enabled), or download the repository and open `AquaRecon.html` locally. No installation or server is needed.
 
 - Select a wreck and rotate the reconstruction.
-- Switch the geometry to **Experimental dense stereo** (available for the raw-image runs).
-- Colour sparse points by **reprojection error**.
-- Show or hide **camera positions**.
+- Switch between the **dense multi-view stereo** cloud (raw-image runs) and the **filtered sparse** cloud.
+- Colour sparse points by **reprojection error**, **triangulation angle** or **track length**.
+- Show or hide **camera positions** and viewing directions.
 - Select two points to measure their separation (in arbitrary reconstruction units).
 
 ---
@@ -109,16 +123,19 @@ flowchart LR
 AquaRecon/
 ├── AquaRecon.html          # Self-contained interactive 3D viewer
 ├── reconstruct.py          # Sparse reconstruction pipeline (raw vs CLAHE)
-├── densify.py              # Pairwise stereo rectification + SGBM densification
-├── validate.py             # Geometry tests and independent reprojection checks
-├── build_demo.py           # Builds the viewer from experiment folders
-├── export_clouds.py        # Exports dense clouds to PLY (CloudCompare, MeshLab)
+├── densify.py              # Multi-view stereo: view selection, SGBM depth maps, consistency fusion
+├── validate.py             # Geometry self-tests, reprojection audit, dense-vs-sparse agreement
+├── build_demo.py           # Builds the viewer and benchmark.csv from the run folders
+├── export_clouds.py        # Exports dense clouds to binary PLY with normals (CloudCompare, MeshLab)
+├── geometry.py             # Shared camera, pose and PLY helpers
 ├── viewer_template.html    # Viewer template
+├── tests/                  # Unit tests (pytest) and a headless-browser check of the viewer
 ├── EXPERIMENT_REPORT.md    # Detailed experiment report
 ├── requirements.txt
 ├── benchmark.csv           # Metrics for all 8 runs
-├── validation.json         # Reprojection checks per run
-└── <Scene>/<raw|clahe>/    # Cormoran, Isro, Kwaj, Tokai: COLMAP models, PLY clouds, metrics, stereo examples
+├── validation.json         # Reprojection and dense agreement checks per run
+└── <Scene>/<raw|clahe>/    # Cormoran, Isro, Kwaj, Tokai: COLMAP models, sparse clouds, metrics;
+                            # raw runs also hold dense.npz, dense_metrics.json and stereo examples
 ```
 
 ---
@@ -131,19 +148,25 @@ Requirements: Python 3.12 (64-bit). No GPU is needed.
 python -m venv .venv
 # Windows: .\.venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-
-# Full benchmark (4 scenes × 2 variants)
-python reconstruct.py --data /path/to/Submerged3D --out rerun_results
-
-# One scene, raw images only, then dense stereo
-python reconstruct.py --data /path/to/Submerged3D --out rerun_results --scenes Kwaj --variants raw
-python densify.py --model rerun_results/Kwaj/raw --images /path/to/Submerged3D/Kwaj/input
-
-# Checks
-python validate.py
 ```
 
-The data folder must contain `Cormoran/input`, `Isro/input`, `Kwaj/input` and `Tokai/input`. Download Submerged3D from [Zenodo](https://zenodo.org/records/15482420); the source photos are not duplicated in this repository. Completed runs with the same input fingerprint are reused, and incomplete runs are refused rather than silently mixed with new data. Exact numerical results may vary slightly across platforms and library versions.
+Full benchmark (4 scenes × 2 variants), then dense stereo for one run:
+
+```bash
+python reconstruct.py --data /path/to/Submerged3D --out rerun_results
+python densify.py --model rerun_results/Kwaj/raw --images /path/to/Submerged3D/Kwaj/input
+```
+
+Checks, viewer and PLY export for the rerun folder (omit `--results` to use the runs bundled in this repository):
+
+```bash
+python validate.py --results rerun_results
+python build_demo.py --data /path/to/Submerged3D --results rerun_results --html rerun_results/AquaRecon.html --csv rerun_results/benchmark.csv
+python export_clouds.py --results rerun_results
+python -m pytest -q tests
+```
+
+The data folder must contain `Cormoran/input`, `Isro/input`, `Kwaj/input` and `Tokai/input`. Download Submerged3D from [Zenodo](https://zenodo.org/records/15482420); the source photos are not duplicated in this repository. Completed runs with the same input fingerprint are reused, and incomplete or differently configured runs are refused rather than silently mixed with new data. On a 4-core CPU a sparse run takes 40–120 seconds and a dense run under a minute. Repeated sparse runs differ by under 1 % in point count, because multi-threaded bundle adjustment is not bit-reproducible (see the report); dense stereo is deterministic for a given model.
 
 ---
 
@@ -151,8 +174,9 @@ The data folder must contain `Cormoran/input`, `Isro/input`, `Kwaj/input` and `T
 
 - **Reprojection error** measures how well the reconstruction agrees with the image observations it was fitted on. It is not a measure of physical accuracy against ground truth.
 - **Registration rate** measures how many camera poses were recovered, not how much of the surface is covered.
+- **Dense depth agreement** renders the dense cloud into every view and compares it with the independent multi-view sparse points. It detects floating outliers and misplaced surfaces, but the sparse points are themselves estimates, so it is a consistency check, not ground truth.
 - Each reconstruction has its **own arbitrary scale and orientation**, so scenes and variants are not directly superimposable.
-- Dense clouds are **pairwise estimates**, not a fused multi-view surface: they contain holes and some outliers, which the viewer filters for display only.
+- Dense clouds are **fused point sets**, not watertight meshes: unobserved or rejected areas remain holes.
 
 ---
 
@@ -160,21 +184,21 @@ The data folder must contain `Cormoran/input`, `Isro/input`, `Kwaj/input` and `T
 
 **Current limitations**
 - No metric scale: no calibration targets, ground-truth geometry, IMU or depth sensor are available in the dataset.
-- Refraction at the housing/water interface is not explicitly modelled; the fitted radial camera model is an approximation.
-- Turbidity, untextured water, occlusions and lighting changes create holes and outliers.
-- Dense results are pairwise, not fused into a watertight mesh.
+- Refraction at the housing/water interface is not explicitly modelled; the fitted OPENCV camera model is an approximation.
+- Planar rectification cannot handle pairs where one camera is almost straight in front of the other (forward swimming); such pairs are skipped.
+- Turbidity, untextured water, occlusions and lighting changes create holes and outliers. Thin structures in front of distant backgrounds are the hardest.
 
 **Next steps**
 - Underwater calibration with a **refraction-aware camera model**.
 - **Metric scale** from known-length targets, a depth sensor or a reference scan, then evaluation of metric error and repeatability.
 - **Fusion with inertial and pressure data (IMU, depth sensor)** for real-time pose estimation and drift reduction.
-- Multi-view depth fusion and calibrated uncertainty estimation.
+- Plane-sweep or PatchMatch stereo for forward-motion pairs, surface meshing and calibrated uncertainty estimation.
 
 ---
 
 ## My contribution
 
-I designed and integrated the full experiment: input auditing, the raw vs CLAHE protocol, quality filtering, stereo densification, validation checks, metrics and the inspection viewer. SIFT, COLMAP, SGBM and CLAHE are established methods used as building blocks; no new algorithm is claimed.
+I designed and integrated the full experiment: input auditing, the raw vs CLAHE protocol, quality filtering, multi-view stereo densification, validation checks, metrics and the inspection viewer. SIFT/DSP-SIFT, COLMAP, SGBM, CLAHE and multi-view depth-map fusion are established methods used as building blocks; no new algorithm is claimed.
 
 ---
 

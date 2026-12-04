@@ -1,78 +1,796 @@
 {
-  "points": 87389,
+  "method": "multi-view fused SGBM depth maps",
+  "points": 233376,
+  "fused_samples_before_voxel_merge": 1570045,
+  "voxel_size": 0.016968465111625898,
+  "median_observations_per_point": 31.0,
+  "views": 20,
+  "views_with_depth": 20,
   "pairs": [
     {
-      "pair": 0,
+      "status": "ok",
+      "disparity_range": [
+        -241,
+        -34
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1371,
+        1348
+      ],
+      "zoom": 0.989,
+      "valid_a": 468312,
+      "valid_b": 461535,
       "images": [
         "WAPA_SA1_Comoron_230217-3348.jpg",
         "WAPA_SA1_Comoron_230217-3349.jpg"
       ],
-      "points": 28591,
-      "status": "ok"
+      "shared_points": 1571,
+      "median_angle_deg": 7.04
     },
     {
-      "pair": 2,
+      "status": "ok",
+      "disparity_range": [
+        -457,
+        -74
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1142,
+        1586
+      ],
+      "zoom": 1.0,
+      "valid_a": 186587,
+      "valid_b": 153530,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3348.jpg",
+        "WAPA_SA1_Comoron_230217-3350.jpg"
+      ],
+      "shared_points": 1437,
+      "median_angle_deg": 16.82
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -482,
+        -99
+      ],
+      "vertical": true,
+      "rectified_size": [
+        717,
+        2088
+      ],
+      "zoom": 1.0,
+      "valid_a": 87132,
+      "valid_b": 59523,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3348.jpg",
+        "WAPA_SA1_Comoron_230217-3351.jpg"
+      ],
+      "shared_points": 535,
+      "median_angle_deg": 18.57
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -372,
+        -37
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1166,
+        1492
+      ],
+      "zoom": 1.0,
+      "valid_a": 308096,
+      "valid_b": 271875,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3349.jpg",
+        "WAPA_SA1_Comoron_230217-3350.jpg"
+      ],
+      "shared_points": 1556,
+      "median_angle_deg": 9.92
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -451,
+        -68
+      ],
+      "vertical": true,
+      "rectified_size": [
+        711,
+        1855
+      ],
+      "zoom": 1.0,
+      "valid_a": 149215,
+      "valid_b": 133302,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3349.jpg",
+        "WAPA_SA1_Comoron_230217-3351.jpg"
+      ],
+      "shared_points": 625,
+      "median_angle_deg": 16.32
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -233,
+        -26
+      ],
+      "vertical": true,
+      "rectified_size": [
+        857,
+        2157
+      ],
+      "zoom": 0.756,
+      "valid_a": 292797,
+      "valid_b": 350036,
       "images": [
         "WAPA_SA1_Comoron_230217-3350.jpg",
         "WAPA_SA1_Comoron_230217-3351.jpg"
       ],
-      "points": 3323,
-      "status": "ok"
+      "shared_points": 1423,
+      "median_angle_deg": 6.43
     },
     {
-      "pair": 5,
+      "status": "ok",
+      "disparity_range": [
+        -288,
+        -33
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1275,
+        886
+      ],
+      "zoom": 1.0,
+      "valid_a": 404626,
+      "valid_b": 466157,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3351.jpg",
+        "WAPA_SA1_Comoron_230217-3352.jpg"
+      ],
+      "shared_points": 2700,
+      "median_angle_deg": 6.79
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -456,
+        -73
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1323,
+        1397
+      ],
+      "zoom": 0.98,
+      "valid_a": 214978,
+      "valid_b": 294864,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3351.jpg",
+        "WAPA_SA1_Comoron_230217-3353.jpg"
+      ],
+      "shared_points": 2090,
+      "median_angle_deg": 14.61
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -286,
+        -31
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1181,
+        1564
+      ],
+      "zoom": 0.652,
+      "valid_a": 410646,
+      "valid_b": 534381,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3352.jpg",
+        "WAPA_SA1_Comoron_230217-3353.jpg"
+      ],
+      "shared_points": 2950,
+      "median_angle_deg": 7.99
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -452,
+        -69
+      ],
+      "vertical": true,
+      "rectified_size": [
+        975,
+        1896
+      ],
+      "zoom": 0.673,
+      "valid_a": 192339,
+      "valid_b": 280408,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3352.jpg",
+        "WAPA_SA1_Comoron_230217-3354.jpg"
+      ],
+      "shared_points": 2043,
+      "median_angle_deg": 16.94
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -432,
+        -49
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1306,
+        1414
+      ],
+      "zoom": 0.896,
+      "valid_a": 368913,
+      "valid_b": 483354,
       "images": [
         "WAPA_SA1_Comoron_230217-3353.jpg",
         "WAPA_SA1_Comoron_230217-3354.jpg"
       ],
-      "points": 6050,
-      "status": "ok"
+      "shared_points": 2590,
+      "median_angle_deg": 9.22
     },
     {
-      "pair": 7,
+      "status": "ok",
+      "disparity_range": [
+        -305,
+        -34
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1151,
+        1606
+      ],
+      "zoom": 0.615,
+      "valid_a": 324436,
+      "valid_b": 468369,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3354.jpg",
+        "WAPA_SA1_Comoron_230217-3355.jpg"
+      ],
+      "shared_points": 2744,
+      "median_angle_deg": 8.15
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -471,
+        -88
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1219,
+        1177
+      ],
+      "zoom": 1.0,
+      "valid_a": 278070,
+      "valid_b": 342388,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3354.jpg",
+        "WAPA_SA1_Comoron_230217-3356.jpg"
+      ],
+      "shared_points": 2974,
+      "median_angle_deg": 14.38
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -230,
+        -39
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1139,
+        1622
+      ],
+      "zoom": 0.825,
+      "valid_a": 438392,
+      "valid_b": 340565,
       "images": [
         "WAPA_SA1_Comoron_230217-3355.jpg",
         "WAPA_SA1_Comoron_230217-3356.jpg"
       ],
-      "points": 269,
-      "status": "ok"
+      "shared_points": 3556,
+      "median_angle_deg": 8.16
     },
     {
-      "pair": 10,
+      "status": "ok",
+      "disparity_range": [
+        -436,
+        -85
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1125,
+        1581
+      ],
+      "zoom": 1.0,
+      "valid_a": 296347,
+      "valid_b": 259180,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3355.jpg",
+        "WAPA_SA1_Comoron_230217-3357.jpg"
+      ],
+      "shared_points": 3025,
+      "median_angle_deg": 14.14
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -293,
+        -38
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1031,
+        940
+      ],
+      "zoom": 1.0,
+      "valid_a": 531161,
+      "valid_b": 490399,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3356.jpg",
+        "WAPA_SA1_Comoron_230217-3357.jpg"
+      ],
+      "shared_points": 4340,
+      "median_angle_deg": 6.26
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -475,
+        -92
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1254,
+        1224
+      ],
+      "zoom": 1.0,
+      "valid_a": 324795,
+      "valid_b": 342940,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3356.jpg",
+        "WAPA_SA1_Comoron_230217-3358.jpg"
+      ],
+      "shared_points": 3741,
+      "median_angle_deg": 16.14
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -441,
+        -58
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1197,
+        1240
+      ],
+      "zoom": 1.0,
+      "valid_a": 413259,
+      "valid_b": 441806,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3357.jpg",
+        "WAPA_SA1_Comoron_230217-3358.jpg"
+      ],
+      "shared_points": 3933,
+      "median_angle_deg": 10.5
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -490,
+        -107
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1097,
+        1191
+      ],
+      "zoom": 1.0,
+      "valid_a": 268127,
+      "valid_b": 253852,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3357.jpg",
+        "WAPA_SA1_Comoron_230217-3359.jpg"
+      ],
+      "shared_points": 2930,
+      "median_angle_deg": 19.65
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -369,
+        -50
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1196,
+        1004
+      ],
+      "zoom": 1.0,
+      "valid_a": 487851,
+      "valid_b": 515229,
       "images": [
         "WAPA_SA1_Comoron_230217-3358.jpg",
         "WAPA_SA1_Comoron_230217-3359.jpg"
       ],
-      "points": 25478,
-      "status": "ok"
+      "shared_points": 4076,
+      "median_angle_deg": 9.57
     },
     {
-      "pair": 12,
+      "status": "ok",
+      "disparity_range": [
+        -485,
+        -102
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1180,
+        965
+      ],
+      "zoom": 1.0,
+      "valid_a": 264607,
+      "valid_b": 248649,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3358.jpg",
+        "WAPA_SA1_Comoron_230217-3360.jpg"
+      ],
+      "shared_points": 2714,
+      "median_angle_deg": 18.72
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -390,
+        -55
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1256,
+        872
+      ],
+      "zoom": 1.0,
+      "valid_a": 411295,
+      "valid_b": 352956,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3359.jpg",
+        "WAPA_SA1_Comoron_230217-3360.jpg"
+      ],
+      "shared_points": 2859,
+      "median_angle_deg": 9.87
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -508,
+        -125
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1312,
+        897
+      ],
+      "zoom": 1.0,
+      "valid_a": 193724,
+      "valid_b": 136222,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3359.jpg",
+        "WAPA_SA1_Comoron_230217-3361.jpg"
+      ],
+      "shared_points": 1435,
+      "median_angle_deg": 20.63
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -335,
+        -64
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1644,
+        1123
+      ],
+      "zoom": 0.997,
+      "valid_a": 350872,
+      "valid_b": 261710,
       "images": [
         "WAPA_SA1_Comoron_230217-3360.jpg",
         "WAPA_SA1_Comoron_230217-3361.jpg"
       ],
-      "points": 8267,
-      "status": "ok"
+      "shared_points": 1768,
+      "median_angle_deg": 10.63
     },
     {
-      "pair": 15,
+      "status": "ok",
+      "disparity_range": [
+        -220,
+        -45
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1077,
+        1715
+      ],
+      "zoom": 0.707,
+      "valid_a": 399292,
+      "valid_b": 299868,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3361.jpg",
+        "WAPA_SA1_Comoron_230217-3362.jpg"
+      ],
+      "shared_points": 2135,
+      "median_angle_deg": 9.72
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -408,
+        -121
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1161,
+        1591
+      ],
+      "zoom": 0.867,
+      "valid_a": 203704,
+      "valid_b": 148409,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3361.jpg",
+        "WAPA_SA1_Comoron_230217-3363.jpg"
+      ],
+      "shared_points": 1140,
+      "median_angle_deg": 21.18
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -458,
+        -75
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1309,
+        1189
+      ],
+      "zoom": 1.0,
+      "valid_a": 399392,
+      "valid_b": 344292,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3362.jpg",
+        "WAPA_SA1_Comoron_230217-3363.jpg"
+      ],
+      "shared_points": 1786,
+      "median_angle_deg": 11.3
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -509,
+        -126
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1219,
+        1092
+      ],
+      "zoom": 1.0,
+      "valid_a": 263788,
+      "valid_b": 235895,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3362.jpg",
+        "WAPA_SA1_Comoron_230217-3364.jpg"
+      ],
+      "shared_points": 1588,
+      "median_angle_deg": 19.71
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -437,
+        -54
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1219,
+        1101
+      ],
+      "zoom": 1.0,
+      "valid_a": 437322,
+      "valid_b": 451659,
       "images": [
         "WAPA_SA1_Comoron_230217-3363.jpg",
         "WAPA_SA1_Comoron_230217-3364.jpg"
       ],
-      "points": 0,
-      "status": "ok"
+      "shared_points": 1666,
+      "median_angle_deg": 9.23
     },
     {
-      "pair": 18,
+      "status": "ok",
+      "disparity_range": [
+        -503,
+        -120
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1263,
+        1148
+      ],
+      "zoom": 1.0,
+      "valid_a": 181134,
+      "valid_b": 164285,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3363.jpg",
+        "WAPA_SA1_Comoron_230217-3365.jpg"
+      ],
+      "shared_points": 959,
+      "median_angle_deg": 18.62
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -451,
+        -68
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1347,
+        1151
+      ],
+      "zoom": 1.0,
+      "valid_a": 373264,
+      "valid_b": 301273,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3364.jpg",
+        "WAPA_SA1_Comoron_230217-3365.jpg"
+      ],
+      "shared_points": 1105,
+      "median_angle_deg": 9.96
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -487,
+        -136
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1311,
+        1123
+      ],
+      "zoom": 1.0,
+      "valid_a": 173580,
+      "valid_b": 135746,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3364.jpg",
+        "WAPA_SA1_Comoron_230217-3366.jpg"
+      ],
+      "shared_points": 678,
+      "median_angle_deg": 20.08
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -596,
+        -213
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1253,
+        1076
+      ],
+      "zoom": 1.0,
+      "valid_a": 110662,
+      "valid_b": 72020,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3364.jpg",
+        "WAPA_SA1_Comoron_230217-3367.jpg"
+      ],
+      "shared_points": 364,
+      "median_angle_deg": 29.75
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -338,
+        -67
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1462,
+        953
+      ],
+      "zoom": 1.0,
+      "valid_a": 228562,
+      "valid_b": 194742,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3365.jpg",
+        "WAPA_SA1_Comoron_230217-3366.jpg"
+      ],
+      "shared_points": 807,
+      "median_angle_deg": 10.86
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -525,
+        -142
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1365,
+        1011
+      ],
+      "zoom": 1.0,
+      "valid_a": 149779,
+      "valid_b": 109360,
+      "images": [
+        "WAPA_SA1_Comoron_230217-3365.jpg",
+        "WAPA_SA1_Comoron_230217-3367.jpg"
+      ],
+      "shared_points": 632,
+      "median_angle_deg": 22.35
+    },
+    {
+      "status": "ok",
+      "disparity_range": [
+        -314,
+        -75
+      ],
+      "vertical": true,
+      "rectified_size": [
+        1333,
+        1027
+      ],
+      "zoom": 1.0,
+      "valid_a": 285096,
+      "valid_b": 248678,
       "images": [
         "WAPA_SA1_Comoron_230217-3366.jpg",
         "WAPA_SA1_Comoron_230217-3367.jpg"
       ],
-      "points": 15411,
-      "status": "ok"
+      "shared_points": 644,
+      "median_angle_deg": 11.55
     }
   ],
-  "note": "Pairwise stereo, arbitrary scale, estimated pinhole calibration; not multiview-fused or ground-truth validated."
+  "options": {
+    "neighbors": 3,
+    "min_shared": 40,
+    "min_angle": 2.0,
+    "good_angle": 6.0,
+    "max_angle": 35.0,
+    "max_disparities": 384,
+    "block_size": 5,
+    "uniqueness": 10,
+    "texture_var": 12.0,
+    "lr_tolerance": 1.0,
+    "depth_tolerance": 0.01,
+    "reproj_tolerance": 1.5,
+    "min_consistent": 3,
+    "fusion_stride": 2,
+    "voxel_pixels": 3.0
+  },
+  "seconds": 45.29903328100045,
+  "note": "Arbitrary SfM scale. Points agree with at least 3 other depth maps; not ground-truth validated.",
+  "sparse_agreement": {
+    "sparse_observations": 70392,
+    "covered_percent": 91.9,
+    "median_abs_relative_depth_error": 0.0024324922637552716,
+    "within_1pct": 92.41,
+    "within_2pct": 97.78,
+    "beyond_10pct": 1.22,
+    "in_front_beyond_5pct": 0.02,
+    "downscale": 4
+  }
 }
