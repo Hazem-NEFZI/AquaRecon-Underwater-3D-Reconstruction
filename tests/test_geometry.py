@@ -166,3 +166,73 @@ def test_dense_agreement_flags_floaters_and_holes():
     assert result['in_front_beyond_5pct'] > 99.0
     empty = validate.dense_agreement(rec, np.empty((0, 3)))
     assert empty['covered_percent'] == 0.0
+
+
+def _random_rotation(rng):
+    q, r = np.linalg.qr(rng.normal(size=(3, 3)))
+    q *= np.sign(np.diag(r))
+    return q if np.linalg.det(q) > 0 else -q
+
+
+def test_umeyama_recovers_similarity():
+    from geometry import umeyama
+    rng = np.random.default_rng(0)
+    src = rng.normal(size=(20, 3))
+    R, s, t = _random_rotation(rng), 3.7, np.array([1.0, -2.0, 0.5])
+    dst = s * src @ R.T + t
+    s2, R2, t2 = umeyama(src, dst)
+    assert abs(s2 - s) < 1e-9 and np.allclose(R2, R, atol=1e-9) and np.allclose(t2, t, atol=1e-9)
+    assert np.linalg.det(R2) > 0
+    with pytest.raises(ValueError):
+        umeyama(src[:2], dst[:2])
+
+
+def test_relative_pose_errors_are_frame_and_scale_free():
+    from geometry import relative_pose_errors, rotation_angle_deg
+    rng = np.random.default_rng(1)
+    R_ref = np.array([_random_rotation(rng) for _ in range(6)])  # world-to-camera
+    C_ref = rng.normal(size=(6, 3))
+    # The same cameras in another frame with another scale: identical relative geometry.
+    G, s, t = _random_rotation(rng), 0.25, rng.normal(size=3)
+    R_est = R_ref @ G.T
+    C_est = s * C_ref @ G.T + t
+    rre, rta = relative_pose_errors(R_est, C_est, R_ref, C_ref)
+    assert len(rre) == 15 and rre.max() < 1e-4 and rta.max() < 1e-4  # arccos rounding near 0
+    # Rotating one camera by 3 degrees changes exactly its 5 pairs by 3 degrees.
+    a = np.radians(3.0)
+    tilt = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+    R_bad = R_est.copy()
+    R_bad[2] = tilt @ R_bad[2]
+    rre, _ = relative_pose_errors(R_bad, C_est, R_ref, C_ref)
+    assert np.isclose(np.sort(rre)[-5:], 3.0, atol=1e-4).all() and np.sort(rre)[:-5].max() < 1e-4
+    assert np.isclose(rotation_angle_deg(tilt), 3.0)
+
+
+def test_ai_input_size_and_intrinsics():
+    import ai_reconstruct as ai
+    assert ai.network_size(1280, 720) == (518, 294)
+    w, h = ai.network_size(1280, 720, 667.46 / 562.51)  # the Submerged3D camera: fx / fy = 1.187
+    assert (w, h) == (504, 336) and w % 14 == 0 and h % 14 == 0
+    K = np.array([[667.46, 0, 639.5], [0, 562.51, 359.5], [0, 0, 1.0]])
+    small = ai.scale_intrinsics(K, w / 1280, h / 720)
+    assert abs(small[0, 0] / small[1, 1] - 1) < 2e-3  # square pixels for the network
+    # The image centre maps to the image centre, and the mapping inverts exactly.
+    assert np.allclose(small[:2, 2], [(w - 1) / 2, (h - 1) / 2])
+    assert np.allclose(ai.scale_intrinsics(small, 1280 / w, 720 / h), K)
+
+
+def test_robust_similarity_ignores_outliers():
+    import ai_reconstruct as ai
+    rng = np.random.default_rng(2)
+    src = rng.normal(size=(400, 3))
+    R, s, t = _random_rotation(rng), 0.6, np.array([0.3, 2.0, -1.0])
+    dst = s * src @ R.T + t + rng.normal(scale=1e-3, size=src.shape)
+    dst[:60] += rng.normal(scale=2.0, size=(60, 3))  # 15 % gross outliers
+    s2, R2, t2, inliers = ai.robust_similarity(src, dst)
+    assert abs(s2 - s) < 1e-3 and rotation_angle(R2 @ R.T) < 0.1 and np.allclose(t2, t, atol=1e-2)
+    assert inliers < 0.9
+
+
+def rotation_angle(R):
+    from geometry import rotation_angle_deg
+    return rotation_angle_deg(R)

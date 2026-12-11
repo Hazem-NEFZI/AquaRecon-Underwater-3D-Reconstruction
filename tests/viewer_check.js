@@ -22,8 +22,8 @@ const path = require('path');
   let combos = 0;
   for (const key of keys) {
     const [scene, variant] = key.split('/');
-    const hasDense = await page.evaluate(k => Boolean(DATA[k].dense), key);
-    for (const layer of ['dense', 'sparse']) {
+    for (const layer of ['dense', 'sparse', 'ai_posed', 'ai_images']) {
+      const available = await page.evaluate(([k, l]) => Boolean(DATA[k][l]), [key, layer]);
       for (const color of ['rgb', 'error', 'angle', 'track']) {
         await page.selectOption('#scene', scene);
         await page.selectOption('#variant', variant);
@@ -34,7 +34,7 @@ const path = require('path');
           return { layer: document.getElementById('layer').value, n: t.x.length,
                    numeric: Array.isArray(t.marker.color) && typeof t.marker.color[0] === 'number' };
         });
-        const shown = layer === 'dense' && !hasDense ? 'sparse' : layer;
+        const shown = layer !== 'sparse' && !available ? 'sparse' : layer;
         assert.strictEqual(s.layer, shown, `${key}: layer ${layer} not handled`);
         assert(s.n > 0, `${key}/${layer}: empty cloud`);
         assert.strictEqual(s.numeric, shown === 'sparse' && color !== 'rgb', `${key}/${layer}/${color}: wrong colouring`);

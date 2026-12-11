@@ -49,6 +49,7 @@ The project also asks a practical question: **does contrast enhancement help und
 - **The images have non-square pixels.** All eight runs independently estimate a horizontal/vertical focal-length ratio of **1.185–1.187**, which matches 32/27 = 1.185: 3:2 photographs resized to 16:9. Modelling it (OPENCV camera) more than halves the reprojection error.
 - **Sparse:** 36–138 % more quality-filtered 3D points than the previous version of this pipeline, with mean reprojection error down from 0.67–0.93 px to **0.31–0.42 px**.
 - **Dense:** every fused point is supported by at least four agreeing depth maps. Rendered into each view, the dense clouds agree with the independent sparse points to a **median relative depth difference of 0.20–0.62 %**, covering 87–95 % of the sparse observations.
+- **AI comparison:** the open-source MapAnything network (Apache-2.0) also builds every scene ([details](#ai-reconstruction-mapanything)). Its depth fused on the COLMAP cameras reaches a 1.45 % median on Kwaj but 3–6 % elsewhere, and from photos alone its camera rotations are off by 5–16°, so the classical pipeline stays the primary result.
 - **Enhancement is scene-dependent:** CLAHE retained more sparse points on Cormoran, Isro and Tokai and fewer on Kwaj. It is not assumed to help every scene.
 
 Full results: [`benchmark.csv`](benchmark.csv) · [`validation.json`](validation.json) · [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md) (ablation, before/after comparison, repeatability)
@@ -105,12 +106,59 @@ flowchart LR
 
 ---
 
+## AI reconstruction (MapAnything)
+
+`ai_reconstruct.py` adds an open-source neural network that estimates the cameras and a depth map for every photo in one forward pass, then builds the whole scene by fusing those depth maps with the same multi-view consistency test as `densify.py`.
+
+**Model choice.** Open feed-forward 3D models on Hugging Face were checked for licence and fit. VGGT-1B, Pi3X, Pi4, Depth Anything 3 and `facebook/map-anything` are CC-BY-NC (non-commercial), VGGT-1B-Commercial is gated, and Pi3 asks commercial users to contact the authors. **[`facebook/map-anything-apache`](https://huggingface.co/facebook/map-anything-apache)** (1.2 B parameters, **Apache-2.0**) was chosen: it is permissively licensed and, unlike the others, it can also *take* known intrinsics and camera poses as input, which fits this project's calibrated COLMAP models.
+
+**Three modes:**
+
+| Mode | The network is given | Use |
+|---|---|---|
+| `images` | photos only | a full scene without COLMAP (cameras, intrinsics and depth all predicted) |
+| `calibrated` | photos + COLMAP intrinsics (undistorted) | predicted poses with known lenses |
+| `posed` (default) | photos + COLMAP intrinsics and poses | AI depth maps fused on the COLMAP cameras |
+
+Adaptations made for this data (each one measured):
+- **Non-square pixels.** The network ignores fx ≠ fy in given intrinsics, so calibrated/posed inputs are undistorted and resampled to square pixels (1280×720 → 504×336). On Kwaj (posed) this cut depth errors beyond 10 % from 1.75 % to 0.32 %.
+- **Depth scale.** In posed mode the network's depth scale does not always match its camera translations (Tokai: 0.44 vs 0.56), so depth gets one global scale from the sparse depths. This reduced the Tokai cloud's median error from 26.7 % to 4.2 %.
+- **Fusion tolerance.** 2 % instead of 1 %: on Kwaj it raised coverage from 84 % to 91 % with the same median error (1.43–1.45 %).
+- Images-only and calibrated outputs are placed in the COLMAP frame with a robust similarity on sparse-point correspondences, only so they can be compared and shown together.
+
+**Results** (CPU, about 2.5–7 minutes per scene; pose errors are relative-pose errors against COLMAP, which needs no alignment; the cloud is compared with the filtered sparse points as for the dense layer):
+
+| Scene | Mode | Relative rotation error | Fused points | Coverage | Median depth difference | Beyond 10 % |
+|---|---|---:|---:|---:|---:|---:|
+| Cormoran | posed | 0.56° | 195,773 | 76 % | 5.94 % | 11.2 % |
+| Cormoran | images | 7.6° | 222,081 | 81 % | 3.84 % | 11.0 % |
+| Isro | posed | 0.32° | 275,148 | 82 % | 3.20 % | 12.7 % |
+| Isro | images | 5.5° | 280,767 | 83 % | 3.98 % | 11.5 % |
+| Kwaj | posed | 0.43° | 291,667 | 91 % | 1.45 % | 1.2 % |
+| Kwaj | images | 8.0° | 260,060 | 77 % | 3.18 % | 12.2 % |
+| Tokai | posed | 0.40° | 55,686 | 23 % | 4.17 % | 12.9 % |
+| Tokai | images | 16.2° | 51,902 | 17 % | 9.59 % | 48.5 % |
+
+**Verdict.** The AI scenes are useful as a quick first look and for photos COLMAP cannot register, but on these underwater images they are **less accurate than the classical pipeline**: the SGBM dense clouds agree with the sparse points to a median of 0.20–0.62 % at 87–95 % coverage. The AI layers are therefore provided for comparison in the viewer, not as a replacement. Full tables, including the calibrated mode: [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md#ai-reconstruction-mapanything).
+
+```bash
+pip install -r requirements-ai.txt
+pip install --no-deps uniception==0.1.7 "mapanything @ git+https://github.com/facebookresearch/map-anything.git@3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9"
+python ai_reconstruct.py --images /path/to/Submerged3D/Kwaj/input --model Kwaj/raw --mode posed
+python ai_reconstruct.py --images /path/to/Submerged3D/Kwaj/input --model Kwaj/raw --mode images
+```
+
+The weights (about 5 GB) are downloaded from Hugging Face on the first run; pass `--weights <folder>` to use a local copy. A GPU is used when available; `--reuse-network` re-runs only fusion and scoring from the cached network outputs. Outputs go to `<model>/ai_<mode>/`: `ai_cloud.npz`, `ai_cloud.ply`, `ai_cameras.json` and `ai_metrics.json`. The model's weights are Apache-2.0; please cite MapAnything (Keetha et al., 2025) when using it.
+
+---
+
 ## Try the interactive viewer
 
 **[Open the live 3D viewer](https://hazem-nefzi.github.io/AquaRecon-Underwater-3D-Reconstruction/AquaRecon.html)** (Chrome, Edge or Firefox, with WebGL enabled), or download the repository and open `AquaRecon.html` locally. No installation or server is needed.
 
 - Select a wreck and rotate the reconstruction.
 - Switch between the **dense multi-view stereo** cloud (raw-image runs) and the **filtered sparse** cloud.
+- Compare with the two **AI layers** (raw-image runs): MapAnything depth fused on the COLMAP cameras, and the scene MapAnything builds from the photos alone, with its own estimated cameras.
 - Colour sparse points by **reprojection error**, **triangulation angle** or **track length**.
 - Show or hide **camera positions** and viewing directions.
 - Select two points to measure their separation (in arbitrary reconstruction units).
@@ -124,6 +172,7 @@ AquaRecon/
 ├── AquaRecon.html          # Self-contained interactive 3D viewer
 ├── reconstruct.py          # Sparse reconstruction pipeline (raw vs CLAHE)
 ├── densify.py              # Multi-view stereo: view selection, SGBM depth maps, consistency fusion
+├── ai_reconstruct.py       # AI reconstruction with MapAnything (Apache-2.0), fused and scored against COLMAP
 ├── validate.py             # Geometry self-tests, reprojection audit, dense-vs-sparse agreement
 ├── build_demo.py           # Builds the viewer and benchmark.csv from the run folders
 ├── export_clouds.py        # Exports dense clouds to binary PLY with normals (CloudCompare, MeshLab)
@@ -132,10 +181,12 @@ AquaRecon/
 ├── tests/                  # Unit tests (pytest) and a headless-browser check of the viewer
 ├── EXPERIMENT_REPORT.md    # Detailed experiment report
 ├── requirements.txt
+├── requirements-ai.txt     # Extra dependencies for ai_reconstruct.py (PyTorch, MapAnything)
 ├── benchmark.csv           # Metrics for all 8 runs
 ├── validation.json         # Reprojection and dense agreement checks per run
 └── <Scene>/<raw|clahe>/    # Cormoran, Isro, Kwaj, Tokai: COLMAP models, sparse clouds, metrics;
-                            # raw runs also hold dense.npz, dense_metrics.json and stereo examples
+                            # raw runs also hold dense.npz, dense_metrics.json, stereo examples
+                            # and ai_posed/, ai_images/, ai_calibrated/ (AI clouds, cameras, metrics)
 ```
 
 ---

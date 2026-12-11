@@ -22,12 +22,28 @@ BENCHMARK_FIELDS = ['scene', 'variant', 'input_images', 'fingerprint', 'seconds'
                     'median_point_error_px', 'p95_point_error_px', 'median_track_length',
                     'mean_track_length_filtered', 'observations_filtered', 'median_triangulation_angle_deg',
                     'verified_pairs', 'dense_points', 'dense_coverage_percent', 'dense_median_rel_depth_error',
-                    'dense_within_2pct', 'dense_beyond_10pct']
-MAX_SPARSE, MAX_DENSE = 45000, 60000
+                    'dense_within_2pct', 'dense_beyond_10pct', 'ai_posed_points', 'ai_posed_coverage_percent',
+                    'ai_posed_median_rel_depth_error', 'ai_posed_beyond_10pct', 'ai_images_median_rotation_error_deg',
+                    'ai_images_median_rel_depth_error']
+MAX_SPARSE, MAX_DENSE, MAX_AI = 45000, 60000, 40000
 
 
-def benchmark_row(m, dense_metrics):
+def load_ai(folder, mode):
+    path = folder / f'ai_{mode}' / 'ai_metrics.json'
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def benchmark_row(m, dense_metrics, ai=None):
+    ai = ai or {}
     row = {k: m.get(k) for k in BENCHMARK_FIELDS}
+    if ai.get('posed'):
+        a = ai['posed']['cloud_vs_sparse']
+        row.update(ai_posed_points=ai['posed']['fusion']['points'], ai_posed_coverage_percent=a['covered_percent'],
+                   ai_posed_median_rel_depth_error=a['median_abs_relative_depth_error'],
+                   ai_posed_beyond_10pct=a['beyond_10pct'])
+    if ai.get('images'):
+        row.update(ai_images_median_rotation_error_deg=ai['images']['pose']['median_relative_rotation_error_deg'],
+                   ai_images_median_rel_depth_error=ai['images']['cloud_vs_sparse']['median_abs_relative_depth_error'])
     row['camera_model'] = (m.get('estimated_intrinsics') or [{}])[0].get('model')
     if dense_metrics:
         agreement = dense_metrics.get('sparse_agreement', {})
@@ -44,7 +60,8 @@ def build(results, data, template, out_html, out_csv):
         m = json.loads(metric.read_text())
         folder = metric.parent
         dense_metrics = json.loads((folder / 'dense_metrics.json').read_text()) if (folder / 'dense_metrics.json').exists() else None
-        rows.append(benchmark_row(m, dense_metrics))
+        ai = {mode: load_ai(folder, mode) for mode in ('posed', 'images')}
+        rows.append(benchmark_row(m, dense_metrics, ai))
         if m['status'] != 'reconstructed':
             continue
         cloud = np.load(folder / 'cloud.npz')
@@ -85,6 +102,19 @@ def build(results, data, template, out_html, out_csv):
             if dense_metrics:
                 payload['dense_metrics'] = {k: dense_metrics.get(k) for k in ('method', 'points', 'median_observations_per_point', 'views_with_depth', 'views')}
                 payload['dense_metrics']['agreement'] = dense_metrics.get('sparse_agreement')
+        for mode, cloud_metrics in ai.items():
+            if cloud_metrics is None or not (folder / f'ai_{mode}' / 'ai_cloud.npz').exists():
+                continue
+            ai_cloud = np.load(folder / f'ai_{mode}' / 'ai_cloud.npz')
+            ai_cams = json.loads((folder / f'ai_{mode}' / 'ai_cameras.json').read_text())
+            entry = pack(ai_cloud['xyz'].astype(float), ai_cloud['rgb'], MAX_AI)
+            entry['count'] = int(len(ai_cloud['xyz']))
+            entry['metrics'] = {k: cloud_metrics[k] for k in ('mode', 'pose', 'cloud_vs_sparse', 'depth_vs_sparse')}
+            ai_centers = np.array([c['center'] for c in ai_cams])
+            ai_axes = np.array([np.asarray(c['rotation_c2w'])[:, 2] for c in ai_cams])
+            entry['cameras'] = np.round(((ai_centers - center) @ basis.T) / scale, 4).tolist()
+            entry['camera_axes'] = np.round(ai_axes @ basis.T, 4).tolist()
+            payload['ai_' + mode] = entry
         photos = sorted((data / m['scene'] / 'input').glob('*.jpg'))
         im = cv2.resize(cv2.imread(str(photos[min(8, len(photos) - 1)])), (640, 360), interpolation=cv2.INTER_AREA)
 

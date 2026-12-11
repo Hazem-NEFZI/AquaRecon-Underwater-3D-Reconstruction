@@ -175,26 +175,91 @@ On the same models, the new method is better than the old one on every agreement
 
 Old dense point counts include overlapping duplicates from different pairs. New counts are de-duplicated on the voxel grid.
 
+## AI reconstruction (MapAnything)
+
+### Model selection
+
+Feed-forward multi-view 3D models on Hugging Face were screened for licence and for the ability to use this project's calibration:
+
+| Model | Licence | Takes intrinsics / poses as input |
+|---|---|---|
+| VGGT-1B | CC-BY-NC 4.0 | no |
+| VGGT-1B-Commercial | gated, custom licence | no |
+| Pi3 | BSD-2 tag, commercial use "contact the authors" | no |
+| Pi3X, Pi4 (CUDA only) | CC-BY-NC | no |
+| Depth Anything 3 (large) | CC-BY-NC | no |
+| `facebook/map-anything` | CC-BY-NC | yes |
+| **`facebook/map-anything-apache`** | **Apache-2.0** | **yes** |
+
+`facebook/map-anything-apache` (1.23 B parameters, code commit `3d10cf7`) was used. The checkpoint's SHA-256 (`fa06c0fd…5201`) matches the Hub's.
+
+### Method (`ai_reconstruct.py`)
+
+1. **Input.** Each photo is resized so its longest side is at most 518 px with both sides multiples of 14. In `calibrated` and `posed` mode the photos are first undistorted with the COLMAP OPENCV model. Then they are resampled to **square pixels** (504×336), because the network was measured to ignore fx ≠ fy in given intrinsics.
+2. **Network.** One forward pass over all 20 views (fp32, CPU, 4 threads). It returns per-view camera pose, intrinsics, depth and a validity mask (edges masked). In `posed` mode the COLMAP poses are passed with `is_metric_scale=False`.
+3. **Frame.**
+   - `posed`: views are fused with their given COLMAP cameras. Depth receives one global scale, the median ratio to the filtered sparse depths. This is needed because the network's depth scale can differ from the scale of its own camera translations (Tokai: 0.44 vs 0.56; without it the Tokai cloud's median error was 26.7 %). Views COLMAP did not register are not fused in this mode.
+   - `images` / `calibrated`: a robust Umeyama similarity (5 rounds, keeping residuals ≤ 2.5 × median) on sparse-point correspondences moves the network's world into the COLMAP frame. The fused cameras are the network's own.
+4. **Fusion.** `densify.fuse` with a 2 % depth and 1 px reprojection tolerance, keeping a pixel when at least 3 other views agree. This is followed by voxel merging and isolated-point removal.
+5. **Scoring.**
+   - Relative rotation and translation-direction errors over all registered view pairs, which need no alignment.
+   - Per-view depth against the sparse depths after a single global scale.
+   - The fused cloud scored with the same `dense_agreement` as the SGBM dense clouds.
+
+**Fusion-tolerance check** (Kwaj posed, cached network outputs): 1 % → 203,280 points, 84 % coverage, median 1.43 %; 2 % → 291,667 points, 91 %, 1.45 %; 3 % → 331,831 points, 92 %, 1.46 %. On Kwaj images-only, the median stayed at 3.17–3.18 % across all three. 2 % was chosen.
+
+**Rejected variant:** fusing posed views with the network's own predicted intrinsics instead of COLMAP's made every scene worse (Kwaj median 1.45 → 2.88 %, Isro 3.20 → 5.44 %). The network's predicted focal length is about 40 % too long on Cormoran and Tokai even when the true intrinsics are given (column *fx net / COLMAP*, original 1280×720 pixels).
+
+### Results
+
+| Scene | Mode | Rel. rotation | Rel. translation dir. | Centre error (of extent) | fx net / COLMAP | Depth vs sparse (median) | Fused points | Coverage | Cloud median | Within 2 % | Beyond 10 % | In front > 5 % | Network time |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cormoran | posed | 0.56° | 0.46° | 0.3 % | 774 / 548 | 5.63 % | 195,773 | 76 % | 5.94 % | 21 % | 11.2 % | 42.2 % | 163 s |
+| Cormoran | calibrated | 6.74° | 4.75° | 11.1 % | 804 / 548 | 4.17 % | 269,841 | 78 % | 3.32 % | 27 % | 6.5 % | 19.5 % | 188 s |
+| Cormoran | images | 7.57° | 6.01° | 18.8 % | 802 / 548 | 5.42 % | 222,081 | 81 % | 3.84 % | 25 % | 11.0 % | 14.2 % | 152 s |
+| Isro | posed | 0.32° | 0.37° | 0.2 % | 577 / 548 | 3.71 % | 275,148 | 82 % | 3.20 % | 33 % | 12.7 % | 23.6 % | 161 s |
+| Isro | calibrated | 2.94° | 7.31° | 7.3 % | 579 / 548 | 4.47 % | 334,839 | 82 % | 3.96 % | 25 % | 14.0 % | 23.0 % | 155 s |
+| Isro | images | 5.45° | 14.03° | 21.5 % | 591 / 548 | 7.79 % | 280,767 | 83 % | 3.98 % | 26 % | 11.4 % | 22.0 % | 133 s |
+| Kwaj | posed | 0.43° | 0.46° | 0.3 % | 691 / 667 | 1.89 % | 291,667 | 91 % | 1.45 % | 65 % | 1.2 % | 7.3 % | 168 s |
+| Kwaj | calibrated | 3.32° | 3.78° | 3.7 % | 703 / 667 | 3.11 % | 331,537 | 91 % | 2.24 % | 46 % | 5.1 % | 15.9 % | 168 s |
+| Kwaj | images | 8.01° | 12.02° | 36.1 % | 1032 / 667 | 5.28 % | 260,060 | 77 % | 3.18 % | 30 % | 12.2 % | 19.3 % | 280 s |
+| Tokai | posed | 0.40° | 0.72° | 0.3 % | 770 / 550 | 4.63 % | 55,686 | 23 % | 4.17 % | 23 % | 12.9 % | 15.9 % | 165 s |
+| Tokai | calibrated | 16.47° | 8.31° | 9.0 % | 775 / 550 | 6.57 % | 85,918 | 23 % | 9.64 % | 13 % | 48.7 % | 45.1 % | 154 s |
+| Tokai | images | 16.18° | 9.21° | 14.3 % | 788 / 550 | 11.44 % | 51,902 | 17 % | 9.59 % | 14 % | 48.5 % | 30.5 % | 420 s |
+
+For reference, the SGBM dense clouds score a median of 0.20–0.62 % at 87–95 % coverage.
+
+### Findings
+
+- **Poses from photos only are not competitive with COLMAP here.** Relative rotation errors are 5.5–16°, and on Kwaj the predicted focal length is 55 % too long. Giving the intrinsics (`calibrated`) helps on Isro and Kwaj (about 3°) but not on Tokai (16°).
+- **AI depth on COLMAP cameras is the useful mode.** On Kwaj it reaches a 1.45 % median at 91 % coverage. On the other scenes it gives 3–6 % medians, with 11–13 % of observations off by more than 10 %. That is 5–10× less precise than SGBM.
+- **Tokai is the hardest scene for the network.** Only 17–25 % of the sparse observations are covered by points that pass the multi-view test, because the network's depth maps do not agree with each other across views.
+- **The `images` mode does give a pose to the Tokai photo COLMAP could not register.** This pose cannot be verified.
+- **Network time on CPU is 2–7 minutes per scene** (20 views). A GPU is used automatically when present.
+
+**Conclusion:** the AI reconstruction is included as an independent, permissively licensed alternative and a quick first look. It is shown as separate viewer layers. The classical SfM + SGBM pipeline remains the primary result.
+
 ## Verification
 
-- **Unit tests** (`python -m pytest tests`, 11 tests):
+- **Unit tests** (`python -m pytest tests`, 15 tests):
   - Rectification geometry and the COLMAP→OpenCV camera conversion for every supported model.
   - Rejection of unsupported models and a binary PLY round trip.
   - Exact depth recovery from synthetic disparities for right, left, down and up baselines: median relative error < 0.2 %, 99th percentile < 1 %.
   - Multi-view fusion consistency.
   - `dense_agreement` on synthetic scenes: a perfect cloud scores 100 % agreement, and injected floaters are detected.
+  - Umeyama similarity recovery, frame- and scale-invariance of the relative pose errors, robust similarity with 15 % gross outliers, and the AI input size/intrinsics scaling.
 - **Saved-model audit** (`python validate.py`, written to `validation.json`):
   - Every model is reloaded and every observation is reprojected through `pycolmap`. There are no non-finite values and no observations behind a camera.
   - Registered and filtered counts match `metrics.json`, and every filtered point satisfies the filter.
   - Every dense cloud is scored against its sparse model.
-- **Viewer:** `node tests/viewer_check.js AquaRecon.html` opens the built viewer in headless Chromium. It exercises all 8 runs × 2 geometry layers × 4 colour modes, the camera toggle, reset, distance measurement, the benchmark table and the phone-width layout, and it fails on any console error. Current result: `PASS: 8 runs, 64 layer/colour combinations, camera toggle, reset, measurement, benchmark table and phone layout; no console errors.`
+- **Viewer:** `node tests/viewer_check.js AquaRecon.html` opens the built viewer in headless Chromium. It exercises all 8 runs × 4 geometry layers (dense, sparse and the two AI layers, falling back to sparse where a layer is absent) × 4 colour modes, the camera toggle, reset, distance measurement, the benchmark table and the phone-width layout, and it fails on any console error. Current result: `PASS: 8 runs, 128 layer/colour combinations, camera toggle, reset, measurement, benchmark table and phone layout; no console errors.`
 - **CI:** `.github/workflows/tests.yml` runs pyflakes, the unit tests and the validation audit on every push.
 
 ## What is not established
 
 - No held-out evaluation, ground-truth surface error, metric scale or calibrated uncertainty is available.
 - No explicit refraction model was used.
-- There is no automated damage detection and no comparison with state-of-the-art methods.
+- There is no automated damage detection. The only learned method compared is MapAnything (above), on 20-view scenes without a GPU.
 - Dense clouds are fused point sets, not meshes.
 - Planar rectification cannot use forward-motion pairs; a plane-sweep or PatchMatch matcher would be needed for those.
 
@@ -205,3 +270,4 @@ The delivered work is a reproducible inspection research prototype.
 - **Dataset:** Submerged3D, Jiang and Anantrasirichai (University of Bristol), 2025. DOI: 10.5281/zenodo.15482420, CC BY 4.0.
 - **Geometry engine:** COLMAP/PyCOLMAP.
 - **Dense matcher:** OpenCV SGBM.
+- **AI model:** MapAnything, Keetha et al., 2025 (`facebook/map-anything-apache`, Apache-2.0).

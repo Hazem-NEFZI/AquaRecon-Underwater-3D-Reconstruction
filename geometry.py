@@ -128,3 +128,56 @@ def read_ply(path):
     else:
         data = np.frombuffer(raw[end:], dtype=dtype, count=count)
     return data
+
+
+def umeyama(src, dst, with_scale=True):
+    """Least-squares similarity transform with ``dst ~= s * R @ src + t`` (Umeyama, 1991).
+
+    Returns (s, R, t). Used to bring a reconstruction with its own frame and scale (for
+    example a learned model's output) into the COLMAP frame for comparison.
+    """
+    src, dst = np.asarray(src, np.float64), np.asarray(dst, np.float64)
+    if src.shape != dst.shape or src.ndim != 2 or src.shape[1] != 3 or len(src) < 3:
+        raise ValueError('umeyama needs two (N, 3) arrays with N >= 3')
+    mu_s, mu_d = src.mean(axis=0), dst.mean(axis=0)
+    a, b = src - mu_s, dst - mu_d
+    cov = b.T @ a / len(src)
+    U, S, Vt = np.linalg.svd(cov)
+    E = np.eye(3)
+    if np.linalg.det(U) * np.linalg.det(Vt) < 0:
+        E[2, 2] = -1.0
+    R = U @ E @ Vt
+    var_s = (a ** 2).sum() / len(src)
+    s = float(np.trace(np.diag(S) @ E) / var_s) if with_scale else 1.0
+    t = mu_d - s * R @ mu_s
+    return s, R, t
+
+
+def rotation_angle_deg(R):
+    """Rotation angle of a 3x3 rotation matrix (or a stack of them), in degrees."""
+    R = np.asarray(R, np.float64)
+    trace = np.trace(R, axis1=-2, axis2=-1)
+    return np.degrees(np.arccos(np.clip((trace - 1.0) / 2.0, -1.0, 1.0)))
+
+
+def relative_pose_errors(R_est, C_est, R_ref, C_ref):
+    """Frame- and scale-free pose errors over all camera pairs.
+
+    ``R_*`` are world-to-camera rotations (N, 3, 3) and ``C_*`` camera centres (N, 3) of the
+    same N views in two reconstructions. For every pair (i, j) this returns the angle between
+    the two relative rotations (RRE) and the angle between the two directions in which camera i
+    sees camera j's centre (RTA), both in degrees; neither depends on the frame or the scale.
+    """
+    R_est, R_ref = np.asarray(R_est, np.float64), np.asarray(R_ref, np.float64)
+    C_est, C_ref = np.asarray(C_est, np.float64), np.asarray(C_ref, np.float64)
+    i, j = np.triu_indices(len(R_est), k=1)
+    rel_est = R_est[i] @ np.transpose(R_est[j], (0, 2, 1))
+    rel_ref = R_ref[i] @ np.transpose(R_ref[j], (0, 2, 1))
+    rre = rotation_angle_deg(rel_est @ np.transpose(rel_ref, (0, 2, 1)))
+
+    def directions(R, C):
+        d = np.einsum('nab,nb->na', R[i], C[j] - C[i])
+        return d / np.linalg.norm(d, axis=1, keepdims=True)
+
+    cos = np.clip((directions(R_est, C_est) * directions(R_ref, C_ref)).sum(axis=1), -1.0, 1.0)
+    return rre, np.degrees(np.arccos(cos))

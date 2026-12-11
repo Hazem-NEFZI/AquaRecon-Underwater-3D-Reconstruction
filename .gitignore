@@ -9,3 +9,6 @@ database.db*
 # Large exports, re-created with export_clouds.py
 */*/dense.ply
 rerun_results/
+# AI (MapAnything) runs: raw network outputs and PLY exports are re-created by ai_reconstruct.py
+*/*/ai_*/network_outputs.npz
+*/*/ai_*/ai_cloud.ply

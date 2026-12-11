@@ -1,0 +1,80 @@
+{
+  "method": "MapAnything feed-forward reconstruction (facebook/map-anything-apache) + multi-view consistency fusion",
+  "mode": "posed",
+  "network_inputs": {
+    "images": true,
+    "intrinsics": true,
+    "poses": true
+  },
+  "input_resolution": [
+    504,
+    336
+  ],
+  "views": 20,
+  "colmap_registered_views": 20,
+  "network_seconds": 163.1,
+  "total_seconds": 15.3,
+  "threads": 4,
+  "alignment": {
+    "method": "Umeyama similarity on the given (COLMAP) camera centres",
+    "correspondences": 69269,
+    "inlier_fraction": null,
+    "scale": 0.6356724157236856,
+    "depth_scale": 0.5595617394728906,
+    "fused_views": 20,
+    "network_metric_scaling_factor": 4.214967727661133
+  },
+  "pose": {
+    "median_relative_rotation_error_deg": 0.5575462355010579,
+    "median_relative_translation_angle_deg": 0.4592755415726776,
+    "pairs_within_2deg_percent": 94.7,
+    "pairs_within_5deg_percent": 100.0,
+    "median_rotation_error_deg": 0.890623966068584,
+    "median_centre_error_percent_of_extent": 0.2961737696393528,
+    "max_centre_error_percent_of_extent": 0.7034989646584385
+  },
+  "intrinsics": {
+    "network_median_fx_fy_cx_cy_px": [
+      773.9489939856151,
+      626.0887037004743,
+      670.9214797247023,
+      360.489145551409
+    ],
+    "colmap_fx_fy_cx_cy_px": [
+      548.2519323776282,
+      462.6918501068211,
+      639.5,
+      359.5
+    ]
+  },
+  "depth_vs_sparse": {
+    "sparse_observations": 70392,
+    "covered_percent": 98.4,
+    "global_scale": 0.5595617394728906,
+    "median_abs_relative_depth_error": 0.05625403249459214,
+    "within_2pct": 18.41,
+    "within_5pct": 44.69,
+    "beyond_10pct": 19.05
+  },
+  "fusion": {
+    "depth_tolerance": 0.02,
+    "reproj_tolerance": 1.0,
+    "min_consistent": 3,
+    "fusion_stride": 1,
+    "fused_samples_before_voxel_merge": 518809,
+    "voxel_size": 0.020553833835293085,
+    "points": 195773,
+    "median_observations_per_point": 9.0
+  },
+  "cloud_vs_sparse": {
+    "sparse_observations": 70392,
+    "covered_percent": 76.23,
+    "median_abs_relative_depth_error": 0.059369461786084786,
+    "within_1pct": 11.48,
+    "within_2pct": 20.67,
+    "beyond_10pct": 11.24,
+    "in_front_beyond_5pct": 42.19,
+    "downscale": 4
+  },
+  "note": "Scored against COLMAP, which is itself an estimate; no ground truth exists for these scenes."
+}
